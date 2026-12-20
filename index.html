@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Y la entrada?</title>
+<meta name="claude:search" content="Página puente para entradas de fiestas juveniles, pensada para el link de la bio de Instagram: no vende entradas, muestra los flyers de cada fiesta con un cuadrito de fecha (día, número y mes), horario, lugar y edad, y un botón «¡Quiero la mía!» que lleva a la ticketera oficial. En la franja de arriba pasan los flyers de las fiestas en venta, con transición suave y oscurecidos detrás del título. Tiene filtro por edad (12 a 15 y 15 a 17), selector de idioma español o inglés con un globo, y al elegir una fiesta toda la página toma sus colores. Se llama ¿Y la entrada? y tiene un estilo moderno y juvenil con colores azules, grises, blancos y negros, parecido a una app de ticketera.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 40' role='img' aria-label='logo'><defs><linearGradient id='lg-g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23e3f3fd'/><stop offset='.55' stop-color='%23bfe1f6'/><stop offset='1' stop-color='%239ccbea'/></linearGradient><linearGradient id='lg-b' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23fff' stop-opacity='.9'/><stop offset='1' stop-color='%23fff' stop-opacity='.15'/></linearGradient><mask id='lg-m'><rect width='56' height='40' fill='%23fff'/><circle cx='40' cy='1' r='4.5' fill='%23000'/><circle cx='40' cy='39' r='4.5' fill='%23000'/></mask></defs><g mask='url(%23lg-m)'><rect x='1' y='1' width='54' height='38' rx='7' fill='url(%23lg-g)'/><rect x='1.6' y='1.6' width='52.8' height='36.8' rx='6.4' fill='none' stroke='url(%23lg-b)' stroke-width='1.2'/></g><line x1='40' y1='8' x2='40' y2='32' stroke='%2316263a' stroke-width='1.3' stroke-dasharray='2 2.4' stroke-linecap='round' opacity='.45'/><g fill='%2316263a'><path fill-rule='evenodd' d='M7 7h9v9H7zM8.8 8.8v5.4h5.4V8.8z'/><rect x='10.3' y='10.3' width='2.4' height='2.4'/><path fill-rule='evenodd' d='M24 7h9v9h-9zM25.8 8.8v5.4h5.4V8.8z'/><rect x='27.3' y='10.3' width='2.4' height='2.4'/><path fill-rule='evenodd' d='M7 24h9v9H7zM8.8 25.8v5.4h5.4v-5.4z'/><rect x='10.3' y='27.3' width='2.4' height='2.4'/><rect x='18.5' y='7' width='3' height='3' rx='.6'/><rect x='18.5' y='13' width='3' height='3' rx='.6'/><rect x='21.5' y='10' width='2' height='3' rx='.6'/><rect x='7' y='18.5' width='3' height='3' rx='.6'/><rect x='13' y='18.5' width='3' height='3' rx='.6'/><rect x='18.5' y='18.5' width='3' height='3' rx='.6'/><rect x='24' y='18.5' width='3' height='3' rx='.6'/><rect x='30' y='18.5' width='3' height='3' rx='.6'/><rect x='21.5' y='21.5' width='3' height='3' rx='.6'/><rect x='27' y='21.5' width='3' height='3' rx='.6'/><rect x='18.5' y='24.5' width='3' height='3' rx='.6'/><rect x='30' y='24.5' width='3' height='3' rx='.6'/><rect x='24' y='27' width='3' height='3' rx='.6'/><rect x='18.5' y='30' width='3' height='3' rx='.6'/><rect x='27' y='30' width='3' height='3' rx='.6'/><rect x='30' y='30' width='3' height='3' rx='.6'/><path d='M47.5 14.5c.5 3 1.5 4 4.5 4.5-3 .5-4 1.5-4.5 4.5-.5-3-1.5-4-4.5-4.5 3-.5 4-1.5 4.5-4.5z'/></g></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f2f3f5,#0b0d12);--ink:light-dark(#111318,#f2f3f5);--muted:light-dark(#5b616e,#9aa1ad);
+--blue:#111318;--pink:#2457ff;--sun:#dfe3ea;--night:#0b0d12;
+--card:light-dark(#ffffff,color-mix(in srgb,var(--night),#fff 8%));--line:light-dark(#dde0e6,color-mix(in srgb,var(--night),#fff 18%))}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Unbounded,"Arial Black",system-ui,sans-serif;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+body,.top,.cinta,.pasos,.pasos li,footer,.card,.comprar,.edad,.filtros button,.dia b{transition:background-color .6s,color .6s,border-color .6s,fill .6s}
+.wrap{max-width:1240px;margin-inline:auto;padding-inline:max(16px,5vw)}
+@media(min-width:1400px){.wrap{padding-inline:0}}
+
+/* cabecera + hero */
+.top{background:var(--blue);color:#fff;position:relative;isolation:isolate}
+.top>.wrap{position:relative;z-index:1}
+.fondo{position:absolute;inset:0;overflow:hidden;z-index:0}
+.fondo .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
+.fondo .slide.on{opacity:1}
+.fondo img,.fondo svg{display:block;width:100%;height:100%;object-fit:cover}
+.fondo .slide.on>*{animation:zoom 10s ease-out both}
+@keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
+.fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--blue),transparent 30%),linear-gradient(90deg,var(--blue) 0%,color-mix(in srgb,var(--blue) 84%,transparent) 40%,color-mix(in srgb,var(--blue) 30%,transparent) 100%)}
+@media(max-width:700px){.fondo::after{background:linear-gradient(0deg,var(--blue) 0%,color-mix(in srgb,var(--blue) 74%,transparent) 50%,color-mix(in srgb,var(--blue) 58%,transparent) 100%)}}
+.ahora{justify-self:start;display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(255,255,255,.16);color:#fff;font-weight:700;font-size:15px;text-align:left}
+.ahora:hover{background:rgba(255,255,255,.24)}
+.ahora[hidden]{display:none}
+.puntos{display:inline-flex;gap:5px}.puntos:empty{display:none}
+.puntos i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.puntos i.on{background:#fff}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
+.logo{font:900 clamp(21px,5.6vw,32px)/1 Rubik,"Arial Black",system-ui,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2);white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none}
+.logo svg{width:50px;height:36px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
+.acc{display:flex;align-items:center;gap:8px;position:relative}
+.ig,.idioma{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;font-weight:800;text-decoration:none;font-size:15px}
+.ig{background:#fff;color:#111318}
+.idioma{background:transparent;border:2px solid rgba(255,255,255,.6);color:#fff;padding:0 12px}
+.ig svg,.idioma svg{width:18px;height:18px;flex:none}
+.menu{position:absolute;top:calc(100% + 8px);right:0;z-index:5;background:#fff;color:#111318;border-radius:16px;padding:6px;display:grid;min-width:160px;box-shadow:0 14px 34px -12px rgba(0,0,0,.45)}
+.menu[hidden]{display:none}
+.menu button{min-height:44px;border:0;background:transparent;border-radius:10px;text-align:left;padding:0 12px;font-weight:700}
+.menu button:hover{background:#eef0f4}
+.menu button[aria-pressed=true]{background:var(--sun)}
+@media(max-width:430px){.ig{padding:0 13px}.ig span{display:none}}
+@media(max-width:430px){.logo svg{width:39px;height:28px}}@media(max-width:370px){.logo svg{display:none}}
+.hero{padding-block:clamp(20px,5vw,56px) clamp(28px,5vw,56px);display:grid;gap:20px}
+.hero h1{font-size:clamp(38px,8vw,76px);font-weight:800;max-width:12ch}
+.hero p{margin:0;max-width:46ch;font-size:17px;color:#fff;opacity:.92}
+.filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros button{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:800;font-size:16px}
+.filtros button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#111318}
+
+/* cinta */
+.cinta{background:var(--sun);color:#111318;overflow:hidden;white-space:nowrap;font:800 18px/1 Unbounded,system-ui,sans-serif;padding:14px 0;border-block:3px solid #111318}
+.cinta div{display:inline-block;padding-left:100%;animation:corre 28s linear infinite}
+.cinta span{margin-right:28px}
+.cinta i{font-style:normal;color:var(--pink);margin-right:28px}
+@keyframes corre{to{transform:translateX(-100%)}}
+
+/* listado */
+main{padding-block:clamp(28px,4vw,56px)}
+.encabezado{margin-bottom:20px}
+.encabezado h2{font-size:clamp(26px,4vw,38px)}
+.nota{margin:0;font-size:13px;color:var(--muted)}
+.grilla{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
+.card{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(17,19,24,.35)}
+.flyer{display:block;width:100%;aspect-ratio:1200/628;padding:0;border:0;background:#0b0d12;position:relative}
+.flyer svg,.flyer img{display:block;width:100%;height:100%;object-fit:cover}
+.dia{position:absolute;top:12px;left:12px;width:60px;padding:7px 0 8px;border-radius:14px;background:#fff;color:#111318;display:grid;justify-items:center;line-height:1;box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
+.dia span{font-size:13px;font-weight:800;text-transform:uppercase}
+.dia b{font:800 26px/1.05 Unbounded,system-ui,sans-serif;color:var(--pink);margin-block:2px}
+.tag{position:absolute;top:12px;right:12px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;background:var(--sun);color:#111318}
+.tag.off{background:#111318;color:#fff}
+.info{padding:12px 16px;display:grid;gap:4px;flex:1}
+.fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.edad{justify-self:start;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px;background:var(--pink);color:#fff}
+.edad.e15-17{background:var(--blue);color:#fff}
+.info h3{font-size:19px;margin-top:2px}
+.info p{margin:0}
+.dato{font-weight:700}
+.lugar{color:var(--muted)}
+.acciones{display:flex;gap:8px;padding:0 16px 16px}
+.comprar{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;background:var(--pink);color:#fff;font-weight:800;font-size:16px;text-decoration:none;border:0}
+.comprar:hover{filter:brightness(1.08)}
+.comprar[aria-disabled=true]{background:var(--line);color:var(--muted);pointer-events:none}
+.ver{min-height:46px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:800}
+.card.elegida{outline:3px solid var(--blue);outline-offset:3px}
+.vacio{grid-column:1/-1;text-align:center;padding:48px 16px;border:2px dashed var(--line);border-radius:22px;color:var(--muted)}
+
+/* cómo funciona */
+.pasos{background:var(--night);color:#fff;padding-block:clamp(36px,5vw,72px)}
+.pasos h2{font-size:clamp(26px,4vw,38px);margin-bottom:16px}
+.puente{display:grid;gap:8px;max-width:62ch;margin:0 0 28px;font-size:17px;color:#d9dde4}
+.puente strong{font:800 clamp(20px,2.6vw,26px)/1.2 Unbounded,system-ui,sans-serif;color:var(--sun)}
+.puente p{margin:0}
+.pasos ol{list-style:none;margin:0;padding:0;display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
+.pasos li{background:color-mix(in srgb,var(--night),#fff 8%);border-radius:20px;padding:22px;display:grid;gap:8px;align-content:start}
+.pasos li svg{width:44px;height:44px}
+.pasos b{font-size:18px}
+.pasos li p{margin:0;color:#aab1bd}
+
+footer{background:var(--night);color:#aab1bd;border-top:1px solid color-mix(in srgb,var(--night),#fff 14%);padding-block:28px;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
+footer a{color:#fff;font-weight:700}
+
+/* detalle */
+dialog{border:0;padding:0;width:min(680px,100% - 24px);max-height:calc(100% - 24px);border-radius:26px;background:var(--card);color:var(--ink);overflow:auto}
+dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
+.det{display:grid;grid-template-columns:minmax(0,1fr)}
+.det .flyer{cursor:default}
+.det-info{padding:24px;display:grid;gap:14px;align-content:start;position:relative}
+.det-info h3{font-size:clamp(26px,4vw,34px);padding-right:44px}
+.filas{display:grid;gap:10px;margin:0}
+.filas div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.filas dt{color:var(--muted)}
+.filas dd{margin:0;font-weight:700}
+.det-info .comprar{min-height:56px;font-size:17px}
+.aviso{margin:0;font-size:13px;color:var(--muted);text-align:center}
+.compartir{min-height:46px;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:800}
+.cerrar{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);font-size:24px;line-height:1}
+@media(max-width:719px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:94%}}
+@media(prefers-reduced-motion:reduce){.cinta div{animation:none;padding-left:16px}.fondo .slide.on>*{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<div class="top">
+  <div class="fondo" id="fondo" aria-hidden="true"></div>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="#">
+        <svg viewBox="0 0 56 40" aria-hidden="true"><defs><linearGradient id="lg-g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e3f3fd"/><stop offset=".55" stop-color="#bfe1f6"/><stop offset="1" stop-color="#9ccbea"/></linearGradient><linearGradient id="lg-b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset="1" stop-color="#fff" stop-opacity=".15"/></linearGradient><mask id="lg-m"><rect width="56" height="40" fill="#fff"/><circle cx="40" cy="1" r="4.5" fill="#000"/><circle cx="40" cy="39" r="4.5" fill="#000"/></mask></defs><g mask="url(#lg-m)"><rect x="1" y="1" width="54" height="38" rx="7" fill="url(#lg-g)"/><rect x="1.6" y="1.6" width="52.8" height="36.8" rx="6.4" fill="none" stroke="url(#lg-b)" stroke-width="1.2"/></g><line x1="40" y1="8" x2="40" y2="32" stroke="#16263a" stroke-width="1.3" stroke-dasharray="2 2.4" stroke-linecap="round" opacity=".45"/><g fill="#16263a"><path fill-rule="evenodd" d="M7 7h9v9H7zM8.8 8.8v5.4h5.4V8.8z"/><rect x="10.3" y="10.3" width="2.4" height="2.4"/><path fill-rule="evenodd" d="M24 7h9v9h-9zM25.8 8.8v5.4h5.4V8.8z"/><rect x="27.3" y="10.3" width="2.4" height="2.4"/><path fill-rule="evenodd" d="M7 24h9v9H7zM8.8 25.8v5.4h5.4v-5.4z"/><rect x="10.3" y="27.3" width="2.4" height="2.4"/><rect x="18.5" y="7" width="3" height="3" rx=".6"/><rect x="18.5" y="13" width="3" height="3" rx=".6"/><rect x="21.5" y="10" width="2" height="3" rx=".6"/><rect x="7" y="18.5" width="3" height="3" rx=".6"/><rect x="13" y="18.5" width="3" height="3" rx=".6"/><rect x="18.5" y="18.5" width="3" height="3" rx=".6"/><rect x="24" y="18.5" width="3" height="3" rx=".6"/><rect x="30" y="18.5" width="3" height="3" rx=".6"/><rect x="21.5" y="21.5" width="3" height="3" rx=".6"/><rect x="27" y="21.5" width="3" height="3" rx=".6"/><rect x="18.5" y="24.5" width="3" height="3" rx=".6"/><rect x="30" y="24.5" width="3" height="3" rx=".6"/><rect x="24" y="27" width="3" height="3" rx=".6"/><rect x="18.5" y="30" width="3" height="3" rx=".6"/><rect x="27" y="30" width="3" height="3" rx=".6"/><rect x="30" y="30" width="3" height="3" rx=".6"/><path d="M47.5 14.5c.5 3 1.5 4 4.5 4.5-3 .5-4 1.5-4.5 4.5-.5-3-1.5-4-4.5-4.5 3-.5 4-1.5 4.5-4.5z"/></g></svg>
+        ¿Y la entrada?
+      </a>
+      <div class="acc">
+        <button class="idioma" id="idioma" aria-haspopup="true" aria-expanded="false" aria-controls="menu-idioma" aria-label="Idioma">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+          <span id="idioma-txt">ES</span>
+        </button>
+        <div class="menu" id="menu-idioma" hidden>
+          <button id="l-es" data-l="es">Español</button>
+          <button id="l-en" data-l="en">English</button>
+        </div>
+        <a class="ig" id="ig" href="https://instagram.com/" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
+          <span data-t="seguinos">Seguinos</span>
+        </a>
+      </div>
+    </header>
+    <section class="hero">
+      <h1 data-t="titulo">¿A dónde salimos?</h1>
+      <p data-t="bajada">Todas las fiestas en un solo lugar. Elegí la tuya y te llevamos directo a la ticketera oficial.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por edad" id="filtros">
+        <button id="f-todas" data-f="todas" aria-pressed="true" data-t="todas">Todas</button>
+        <button id="f-12-15" data-f="12-15" aria-pressed="false">12 a 15 años</button>
+        <button id="f-15-17" data-f="15-17" aria-pressed="false">15 a 17 años</button>
+      </div>
+      <button class="ahora" id="ahora" hidden><span class="puntos" id="puntos"></span><span id="ahora-txt"></span></button>
+    </section>
+  </div>
+</div>
+
+<div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+
+<main class="wrap" id="fiestas">
+  <div class="encabezado">
+    <h2 id="titulo-lista">Próximas fiestas</h2>
+  </div>
+  <div class="grilla" id="grilla"></div>
+</main>
+
+<section class="pasos" id="como-funciona">
+  <div class="wrap">
+    <h2 data-t="comoH">Cómo funciona</h2>
+    <div class="puente">
+      <strong data-t="puenteT">Acá no se venden entradas.</strong>
+      <p data-t="puenteP">¿Y la entrada? es un puente: juntamos las fiestas en un solo lugar y te pasamos directo a la ticketera oficial de cada una. La compra, el pago y tu entrada son siempre con la ticketera.</p>
+    </div>
+    <ol>
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="5" fill="#2457ff"/><rect x="12" y="9" width="20" height="18" rx="2" fill="#dfe3ea"/><rect x="12" y="31" width="13" height="3" rx="1.5" fill="#fff"/></svg>
+        <b data-t="p1t">Elegí la fiesta</b>
+        <p data-t="p1">Filtrá por tu edad y tocá el flyer para ver fecha, horario y lugar.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="12" width="38" height="20" rx="10" fill="#2457ff"/><path d="M15 22h14m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <b data-t="p2t">Tocá «¡Quiero la mía!»</b>
+        <p data-t="p2">Te pasamos a la ticketera oficial de esa fiesta.</p>
+      </li>
+      <li>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="32" height="32" rx="6" fill="#dfe3ea"/><rect x="11" y="11" width="8" height="8" fill="#111318"/><rect x="25" y="11" width="8" height="8" fill="#111318"/><rect x="11" y="25" width="8" height="8" fill="#111318"/><rect x="25" y="25" width="4" height="4" fill="#111318"/><rect x="29" y="29" width="4" height="4" fill="#111318"/></svg>
+        <b data-t="p3t">Comprá en la ticketera</b>
+        <p data-t="p3">Pagás ahí y la ticketera te manda tu entrada. En la puerta mostrás el QR y tu DNI.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span data-t="pie">¿Y la entrada? · el puente a tu entrada</span>
+    <span><span data-t="dudas">Dudas:</span> <a id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a> · <a id="ig2" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></span>
+  </div>
+</footer>
+
+<dialog id="detalle" aria-labelledby="det-titulo"><div id="det-cont"></div></dialog>
+
+<script>
+{
+/* ====== EDITÁ ACÁ ======
+   Cada fiesta es un bloque y aparecen en el mismo orden que en esta lista.
+   flyer: la imagen dentro de la carpeta "Jodas" (ej: flyer:'Jodas/close 1.jpg').
+   Si flyer queda vacío, se dibuja un flyer automático con los colores elegidos.
+   edad: '12-15' o '15-17'.  estado: '' | 'ultimas' | 'agotado'.
+   Si todavía no sabés horario o link, dejalo vacío ('') y la página lo avisa.
+   info = descripción en español, info_en = la misma en inglés.
+   tema: los colores que toma toda la página al elegir esa fiesta
+     (principal = franja de arriba, boton = botón «¡Quiero la mía!», brillo = detalles,
+     fondo = [fondo claro, fondo oscuro]). Si no tiene tema, se usan los colores de siempre.
+   ejemplo:true marca una fiesta de muestra (se muestra aunque su fecha ya haya pasado).
+   Las demás fiestas cuya fecha ya pasó se ocultan solas. */
+const INSTAGRAM = 'https://instagram.com/';
+const WHATSAPP  = 'https://wa.me/';
+const JODAS = [
+  {id:'close-x-la-festa', nombre:'.Close x La Festa', fecha:'2027-01-01', desde:'', hasta:'', lugar:'Open Park', zona:'Punta del Este', edad:'15-17', link:'https://redtickets.uy/evento/CLOSE-x-FESTA--Open-Park/35476/?utm_source=ig&utm_medium=social&utm_content=link_in_bio', estado:'', flyer:'Jodas/close 1.jpg', colores:['#8f7ad8','#f2a65e'], tema:{principal:'#2a1f66', boton:'#6c4cf0', brillo:'#e4dcff', fondo:['#f1eefb','#120d2a']}, info:'La plus 15 más grande de la historia. By Hormiga.', info_en:'The biggest 15+ party ever. By Hormiga.'},
+  {id:'mega-wonder', ejemplo:true, nombre:'Mega Wonder', fecha:'2026-12-11', desde:'20:00', hasta:'02:00', lugar:'Montevideo Music Box', zona:'Montevideo', edad:'15-17', link:'', estado:'', flyer:'Jodas/mEGA WONDER.jpeg', colores:['#5a1a8c','#14061f'], tema:{principal:'#22093b', boton:'#8b35e6', brillo:'#ead9ff', fondo:['#f4eefb','#14061f']}, info:'La Mega Wonder llega al MMBox: DJs, show de luces y una noche mega.', info_en:'Mega Wonder comes to MMBox: DJs, a light show and one mega night.'},
+  {id:'summer-bang', ejemplo:true, nombre:'Summer Bang', fecha:'2026-12-26', desde:'19:00', hasta:'23:30', lugar:'Club Náutico', zona:'San Isidro', edad:'12-15', link:'https://example.com/summer-bang', estado:'ultimas', flyer:'', colores:['#1d4ed8','#6b8cff'], tema:{principal:'#0b1f5c', boton:'#2457ff', brillo:'#dbe5ff', fondo:['#eef2fb','#08102a']}, info:'DJ en vivo, pista con luces y photobooth. Hay guardarropa y salida acompañada por padres.', info_en:'Live DJ, light-up dance floor and photobooth. Cloakroom available; pick-up by parents.'}
+];
+/* ====== hasta acá ====== */
+
+/* textos en los dos idiomas */
+const T = {
+  es: {
+    seguinos:'Seguinos', titulo:'¿A dónde salimos?', enVenta:'En venta:',
+    bajada:'Todas las fiestas en un solo lugar. Elegí la tuya y te llevamos directo a la ticketera oficial.',
+    todas:'Todas', filtrar:'Filtrar por edad', proximas:'Próximas fiestas', fiestasDe:e => `Fiestas de ${e}`,
+    vacio:'No hay fiestas para esta edad por ahora.<br>Seguinos en Instagram para enterarte primero.',
+    comoH:'Cómo funciona', puenteT:'Acá no se venden entradas.',
+    puenteP:'¿Y la entrada? es un puente: juntamos las fiestas en un solo lugar y te pasamos directo a la ticketera oficial de cada una. La compra, el pago y tu entrada son siempre con la ticketera.',
+    p1t:'Elegí la fiesta', p1:'Filtrá por tu edad y tocá el flyer para ver fecha, horario y lugar.',
+    p2t:'Tocá «¡Quiero la mía!»', p2:'Te pasamos a la ticketera oficial de esa fiesta.',
+    p3t:'Comprá en la ticketera', p3:'Pagás ahí y la ticketera te manda tu entrada. En la puerta mostrás el QR y tu DNI.',
+    pie:'¿Y la entrada? · el puente a tu entrada', dudas:'Dudas:',
+    quiero:'¡Quiero la mía!', pronto:'Muy pronto', agotado:'Agotado', ultimas:'Últimas entradas',
+    info:'Info', ejemplo:'Fiesta de ejemplo', ver:n => `Ver ${n}`, flyerDe:n => `Flyer de ${n}`,
+    fecha:'Fecha', horario:'Horario', lugar:'Lugar', aConfirmar:'Horario a confirmar',
+    rango:(a,b) => `${a} a ${b} h`, desde:a => `desde las ${a} h`, hora:a => `${a} h`,
+    aviso:'Te llevamos a la ticketera oficial para comprar.',
+    copiar:'Copiar link de esta fiesta', copiado:'¡Link copiado!', cerrar:'Cerrar', idioma:'Idioma',
+    edad:e => e === '12-15' ? '12 a 15 años' : '15 a 17 años',
+    dias:['dom','lun','mar','mié','jue','vie','sáb'],
+    diasL:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
+    meses:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
+    mesesL:['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],
+    larga:(d,L) => `${L.diasL[d.getDay()]} ${d.getDate()} de ${L.mesesL[d.getMonth()]}`
+  },
+  en: {
+    seguinos:'Follow us', titulo:'Where are we going out?', enVenta:'On sale:',
+    bajada:'Every party in one place. Pick yours and we’ll take you straight to the official ticket site.',
+    todas:'All', filtrar:'Filter by age', proximas:'Upcoming parties', fiestasDe:e => `Parties for ${e}`,
+    vacio:'No parties for this age group yet.<br>Follow us on Instagram to hear first.',
+    comoH:'How it works', puenteT:'We don’t sell tickets here.',
+    puenteP:'¿Y la entrada? is a bridge: we gather the parties in one place and send you straight to each one’s official ticket site. Buying, paying and your ticket are always handled by the ticket site.',
+    p1t:'Pick the party', p1:'Filter by your age and tap the flyer to see date, time and place.',
+    p2t:'Tap “I want mine!”', p2:'We send you to that party’s official ticket site.',
+    p3t:'Buy on the ticket site', p3:'You pay there and they send you your ticket. Show the QR and your ID at the door.',
+    pie:'¿Y la entrada? · your bridge to tickets', dudas:'Questions:',
+    quiero:'I want mine!', pronto:'Coming soon', agotado:'Sold out', ultimas:'Last tickets',
+    info:'Info', ejemplo:'Sample party', ver:n => `See ${n}`, flyerDe:n => `${n} flyer`,
+    fecha:'Date', horario:'Time', lugar:'Place', aConfirmar:'Time to be confirmed',
+    rango:(a,b) => `${a} to ${b}`, desde:a => `from ${a}`, hora:a => a,
+    aviso:'We’ll take you to the official ticket site to buy.',
+    copiar:'Copy link to this party', copiado:'Link copied!', cerrar:'Close', idioma:'Language',
+    edad:e => e === '12-15' ? 'Ages 12–15' : 'Ages 15–17',
+    dias:['sun','mon','tue','wed','thu','fri','sat'],
+    diasL:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
+    meses:['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],
+    mesesL:['January','February','March','April','May','June','July','August','September','October','November','December'],
+    larga:(d,L) => `${L.diasL[d.getDay()]}, ${L.mesesL[d.getMonth()]} ${d.getDate()}`
+  }
+};
+
+let lang = 'es';
+try { if (localStorage.getItem('yle-idioma') === 'en') lang = 'en'; } catch {}
+const L = () => T[lang];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fecha = s => { const [y,m,d] = s.split('-').map(Number); return new Date(y, m-1, d); };
+const hoy = (() => { const t = new Date(); return new Date(t.getFullYear(), t.getMonth(), t.getDate()); })();
+const edadTxt = e => L().edad(e);
+const corta = j => { const d = fecha(j.fecha); return `${L().dias[d.getDay()]} ${d.getDate()} ${L().meses[d.getMonth()]}`; };
+const larga = j => L().larga(fecha(j.fecha), L());
+const horario = j => j.desde ? (j.hasta ? L().rango(j.desde, j.hasta) : L().desde(j.desde)) : L().aConfirmar;
+const donde = j => j.zona ? `${j.lugar}, ${j.zona}` : j.lugar;
+const info = j => (lang === 'en' && j.info_en) || j.info;
+
+const proximas = JODAS.filter(j => j.ejemplo || fecha(j.fecha) >= hoy);
+
+$('ig').href = $('ig2').href = INSTAGRAM;
+$('wa').href = WHATSAPP;
+
+/* cuadrito de fecha arriba del flyer */
+const dia = j => { const d = fecha(j.fecha); return `<span class="dia" aria-hidden="true"><span>${L().dias[d.getDay()]}</span><b>${d.getDate()}</b><span>${L().meses[d.getMonth()]}</span></span>`; };
+
+/* flyer automático (si no hay imagen) */
+function dibujo(j, k) {
+  if (j.flyer) return `<img src="${esc(j.flyer)}" alt="${esc(L().flyerDe(j.nombre))}" loading="lazy">`;
+  const g = `g-${j.id}-${k}`, [c1, c2] = j.colores;
+  const pal = j.nombre.toUpperCase().split(' ');
+  const largo = Math.max(...pal.map(p => p.length));
+  const fs = Math.min(52, 400 / (largo * 0.8), 104 / pal.length);
+  const lineas = pal.map((p,i) => `<text x="32" y="${(150 + fs*0.78 + i*fs*1.02).toFixed(1)}" font-size="${fs.toFixed(1)}" font-family="Unbounded,Arial Black,sans-serif" font-weight="800" fill="#fff">${esc(p)}</text>`).join('');
+  return `<svg viewBox="0 0 600 314" role="img" aria-label="${esc(L().flyerDe(j.nombre))}" preserveAspectRatio="xMidYMid slice">
+    <defs><linearGradient id="${g}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${c1}"/><stop offset="1" stop-color="${c2}"/></linearGradient></defs>
+    <rect width="600" height="314" fill="url(#${g})"/>
+    <circle cx="500" cy="80" r="140" fill="#fff" opacity=".16"/>
+    <circle cx="60" cy="330" r="150" fill="#000" opacity=".12"/>
+    <circle cx="500" cy="80" r="62" fill="none" stroke="#fff" stroke-width="3" opacity=".5"/>
+    <path d="M528 196l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" fill="#fff"/>
+    <path d="M462 236l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#fff" opacity=".8"/>
+    ${lineas}
+    <text x="32" y="296" font-size="16" font-family="Manrope,sans-serif" font-weight="700" fill="#fff">${esc(horario(j))} · ${esc(j.lugar)}</text>
+  </svg>`;
+}
+
+const tag = j => j.estado === 'ultimas' ? `<span class="tag">${L().ultimas}</span>` : j.estado === 'agotado' ? `<span class="tag off">${L().agotado}</span>` : '';
+const boton = j => j.estado === 'agotado' ? `<a class="comprar" aria-disabled="true">${L().agotado}</a>`
+  : !j.link ? `<a class="comprar" aria-disabled="true">${L().pronto}</a>`
+  : `<a class="comprar" href="${esc(j.link)}" target="_blank" rel="noopener">${L().quiero}</a>`;
+
+let elegida = '';
+const tarjeta = j => `<article class="card${j.id === elegida ? ' elegida' : ''}" data-id="${j.id}">
+  <button class="flyer" data-id="${j.id}" aria-label="${esc(L().ver(j.nombre))}">${dibujo(j,'c')}${dia(j)}${tag(j)}</button>
+  <div class="info">
+    <div class="fila"><span class="edad e${j.edad}">${edadTxt(j.edad)}</span><span class="dato">${corta(j)}${j.desde ? ' · ' + esc(L().hora(j.desde)) : ''}</span></div>
+    <h3>${esc(j.nombre)}</h3>
+    <p class="lugar">${esc(donde(j))}</p>
+    ${j.ejemplo ? `<p class="nota">${L().ejemplo}</p>` : ''}
+  </div>
+  <div class="acciones">${boton(j)}<button class="ver" data-id="${j.id}">${L().info}</button></div>
+</article>`;
+
+let filtro = 'todas';
+function pintar() {
+  const lista = proximas.filter(j => filtro === 'todas' || j.edad === filtro);
+  $('titulo-lista').textContent = filtro === 'todas' ? L().proximas : L().fiestasDe(edadTxt(filtro));
+  $('grilla').innerHTML = lista.length ? lista.map(tarjeta).join('') : `<p class="vacio">${L().vacio}</p>`;
+  document.querySelectorAll('.filtros button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filtro));
+  const nombres = proximas.map(j => `<span>${esc(j.nombre)} · ${corta(j)}</span><i>✦</i>`).join('');
+  $('cinta').innerHTML = nombres + nombres;
+}
+
+/* fondo de la franja de arriba: pasan los flyers de las fiestas */
+let slide = 0;
+function fondo() {
+  $('fondo').innerHTML = proximas.map((j,i) => `<div class="slide${i === slide ? ' on' : ''}">${dibujo(j,'h')}</div>`).join('');
+  ahora();
+}
+function ahora() {
+  const j = proximas[slide];
+  $('ahora').hidden = !j;
+  if (!j) return;
+  $('ahora-txt').textContent = `${L().enVenta} ${j.nombre}`;
+  $('puntos').innerHTML = proximas.length > 1 ? proximas.map((_,i) => `<i class="${i === slide ? 'on' : ''}"></i>`).join('') : '';
+}
+function pasar() {
+  const s = $('fondo').children;
+  if (s.length < 2 || document.hidden) return;
+  s[slide].classList.remove('on');
+  slide = (slide + 1) % s.length;
+  s[slide].classList.add('on');
+  ahora();
+}
+setInterval(pasar, 5000);
+$('ahora').addEventListener('click', () => { const j = proximas[slide]; if (j) abrir(j.id); });
+
+/* idioma */
+const menu = $('menu-idioma'), btnIdioma = $('idioma');
+function idioma(l) {
+  lang = l;
+  try { localStorage.setItem('yle-idioma', l); } catch {}
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-t]').forEach(el => { el.textContent = L()[el.dataset.t]; });
+  $('f-12-15').textContent = edadTxt('12-15');
+  $('f-15-17').textContent = edadTxt('15-17');
+  $('filtros').setAttribute('aria-label', L().filtrar);
+  $('idioma-txt').textContent = l.toUpperCase();
+  btnIdioma.setAttribute('aria-label', L().idioma);
+  menu.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
+  pintar();
+  fondo();
+  if (dlg.open && abierta) abrir(abierta);
+}
+const abrirMenu = si => { menu.hidden = !si; btnIdioma.setAttribute('aria-expanded', si); };
+btnIdioma.addEventListener('click', () => abrirMenu(menu.hidden));
+menu.addEventListener('click', e => { const b = e.target.closest('[data-l]'); if (b) { idioma(b.dataset.l); abrirMenu(false); btnIdioma.focus(); } });
+document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest('.acc')) abrirMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { abrirMenu(false); btnIdioma.focus(); } });
+
+/* ambiente: la página toma los colores de la fiesta elegida */
+function ambientar(j) {
+  const r = document.documentElement.style, t = j && j.tema;
+  elegida = t ? j.id : '';
+  if (t) {
+    r.setProperty('--blue', t.principal);
+    r.setProperty('--pink', t.boton);
+    r.setProperty('--sun', t.brillo);
+    r.setProperty('--night', t.fondo[1]);
+    r.setProperty('--bg', `light-dark(${t.fondo[0]},${t.fondo[1]})`);
+  } else ['--blue','--pink','--sun','--night','--bg'].forEach(p => r.removeProperty(p));
+  document.querySelectorAll('.card').forEach(c => c.classList.toggle('elegida', c.dataset.id === elegida));
+}
+document.querySelector('.logo').addEventListener('click', () => ambientar(null));
+
+/* detalle */
+const dlg = $('detalle');
+let abierta = '';
+function abrir(id) {
+  const j = proximas.find(x => x.id === id);
+  if (!j) return;
+  abierta = id;
+  ambientar(j);
+  $('det-cont').innerHTML = `<div class="det">
+    <div class="flyer">${dibujo(j,'d')}${dia(j)}${tag(j)}</div>
+    <div class="det-info">
+      <button class="cerrar" id="cerrar" aria-label="${L().cerrar}">×</button>
+      <span class="edad e${j.edad}">${edadTxt(j.edad)}</span>
+      <h3 id="det-titulo">${esc(j.nombre)}</h3>
+      <dl class="filas">
+        <div><dt>${L().fecha}</dt><dd>${larga(j)}</dd></div>
+        <div><dt>${L().horario}</dt><dd>${esc(horario(j))}</dd></div>
+        <div><dt>${L().lugar}</dt><dd>${esc(donde(j))}</dd></div>
+      </dl>
+      <p style="margin:0">${esc(info(j))}</p>
+      ${boton(j)}
+      ${j.link && j.estado !== 'agotado' ? `<p class="aviso">${L().aviso}</p>` : ''}
+      <button class="compartir" id="compartir">${L().copiar}</button>
+    </div>
+  </div>`;
+  if (!dlg.open) dlg.showModal();
+  if (location.hash.slice(1) !== id) location.hash = id;
+  $('cerrar').addEventListener('click', () => dlg.close());
+  $('compartir').addEventListener('click', async e => {
+    const url = location.href.split('#')[0] + '#' + id;
+    try { await navigator.clipboard.writeText(url); e.target.textContent = L().copiado; }
+    catch { e.target.textContent = url; }
+  });
+}
+dlg.addEventListener('close', () => { abierta = ''; if (location.hash) history.replaceState(null, '', location.href.split('#')[0]); });
+dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+
+document.addEventListener('click', e => {
+  const f = e.target.closest('.filtros button');
+  if (f) { filtro = f.dataset.f; pintar(); return; }
+  const v = e.target.closest('#grilla button[data-id]');
+  if (v) abrir(v.dataset.id);
+});
+
+const ruta = () => { const h = location.hash.slice(1); if (h && proximas.some(j => j.id === h)) abrir(h); else if (dlg.open) dlg.close(); };
+addEventListener('hashchange', ruta);
+
+addEventListener('claude:export', e => e.detail.setRows('#grilla', proximas.map(j => ({
+  Fiesta: j.nombre, Fecha: larga(j), Horario: horario(j), Lugar: donde(j),
+  Edad: edadTxt(j.edad), Estado: j.estado || 'disponible', Link: j.link
+}))));
+
+idioma(lang);
+ruta();
+}
+</script>
+</body>
+</html>

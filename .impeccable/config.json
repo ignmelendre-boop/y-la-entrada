@@ -1,0 +1,26 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-20T22:32:17.180Z",
+        "reason": "Claude: .top y .pasos son fondos full-bleed; el texto está dentro de .wrap con padding-inline max(16px,5vw), no queda pegado al borde"
+      },
+      {
+        "rule": "marquee",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-20T22:32:17.477Z",
+        "reason": "Claude: cinta decorativa (aria-hidden) propia del estilo de fiestas, repite info que ya está en las tarjetas y se detiene con prefers-reduced-motion"
+      }
+    ]
+  }
+}
