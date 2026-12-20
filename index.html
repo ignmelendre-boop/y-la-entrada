@@ -36,18 +36,7 @@ body,.top,.cinta,.pasos,.pasos li,footer,.card,.comprar,.edad,.filtros button,.d
 .fondo .slide.on>*{animation:zoom 10s ease-out both}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--blue),transparent 30%),linear-gradient(90deg,var(--blue) 0%,color-mix(in srgb,var(--blue) 84%,transparent) 40%,color-mix(in srgb,var(--blue) 30%,transparent) 100%)}
-@media(max-width:700px){.fondo::after{background:linear-gradient(0deg,var(--blue) 0%,color-mix(in srgb,var(--blue) 90%,transparent) 55%,color-mix(in srgb,var(--blue) 80%,transparent) 100%)}}
-.ahora{justify-self:start;display:inline-flex;align-items:center;gap:12px;min-height:52px;padding:5px 14px 5px 5px;border-radius:16px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.1);color:#fff;font-weight:700;font-size:15px;text-align:left}
-.ahora:hover{background:rgba(255,255,255,.18)}
-.ahora[hidden]{display:none}
-.mini{flex:none;width:72px;aspect-ratio:1200/628;border-radius:11px;overflow:hidden;background:#000}
-.mini img,.mini svg{display:block;width:100%;height:100%;object-fit:cover}
-.ahora-t{display:grid;gap:5px;min-width:0}
-.ahora-t span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.ahora>svg{flex:none;width:18px;height:18px;margin-left:auto;opacity:.8}
-@media(max-width:600px){.ahora{justify-self:stretch}}
-.puntos{display:inline-flex;gap:5px}.puntos:empty{display:none}
-.puntos i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.4)}.puntos i.on{background:#fff}
+@media(max-width:700px){.fondo::after{background:linear-gradient(0deg,var(--blue) 0%,color-mix(in srgb,var(--blue) 84%,transparent) 55%,color-mix(in srgb,var(--blue) 66%,transparent) 100%)}}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
 .logo{font:900 clamp(21px,5.6vw,32px)/1 Rubik,"Arial Black",system-ui,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2);white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo svg{width:50px;height:36px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
@@ -189,7 +178,6 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
         <button id="f-12-15" data-f="12-15" aria-pressed="false">12 a 15 años</button>
         <button id="f-15-17" data-f="15-17" aria-pressed="false">15 a 17 años</button>
       </div>
-      <button class="ahora" id="ahora" hidden><span class="mini" id="ahora-mini"></span><span class="ahora-t"><span id="ahora-txt"></span><span class="puntos" id="puntos"></span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
     </section>
   </div>
 </div>
@@ -263,7 +251,7 @@ const JODAS = [
 /* textos en los dos idiomas */
 const T = {
   es: {
-    seguinos:'Seguinos', titulo:'¿A dónde salimos?', enVenta:'En venta:',
+    seguinos:'Seguinos', titulo:'¿A dónde salimos?',
     bajada:'Todas las fiestas en un solo lugar. Elegí la tuya y te llevamos directo a la ticketera oficial.',
     todas:'Todas', filtrar:'Filtrar por edad', proximas:'Próximas fiestas', fiestasDe:e => `Fiestas de ${e}`,
     vacio:'No hay fiestas para esta edad por ahora.<br>Seguinos en Instagram para enterarte primero.',
@@ -287,7 +275,7 @@ const T = {
     larga:(d,L) => `${L.diasL[d.getDay()]} ${d.getDate()} de ${L.mesesL[d.getMonth()]}`
   },
   en: {
-    seguinos:'Follow us', titulo:'Where are we going out?', enVenta:'On sale:',
+    seguinos:'Follow us', titulo:'Where are we going out?',
     bajada:'Every party in one place. Pick yours and we’ll take you straight to the official ticket site.',
     todas:'All', filtrar:'Filter by age', proximas:'Upcoming parties', fiestasDe:e => `Parties for ${e}`,
     vacio:'No parties for this age group yet.<br>Follow us on Instagram to hear first.',
@@ -387,15 +375,6 @@ function pintar() {
 let slide = 0;
 function fondo() {
   $('fondo').innerHTML = proximas.map((j,i) => `<div class="slide${i === slide ? ' on' : ''}">${dibujo(j,'h')}</div>`).join('');
-  ahora();
-}
-function ahora() {
-  const j = proximas[slide];
-  $('ahora').hidden = !j;
-  if (!j) return;
-  $('ahora-txt').textContent = `${L().enVenta} ${j.nombre}`;
-  $('ahora-mini').innerHTML = dibujo(j, 'm');
-  $('puntos').innerHTML = proximas.length > 1 ? proximas.map((_,i) => `<i class="${i === slide ? 'on' : ''}"></i>`).join('') : '';
 }
 function pasar() {
   const s = $('fondo').children;
@@ -403,10 +382,8 @@ function pasar() {
   s[slide].classList.remove('on');
   slide = (slide + 1) % s.length;
   s[slide].classList.add('on');
-  ahora();
 }
 setInterval(pasar, 5000);
-$('ahora').addEventListener('click', () => { const j = proximas[slide]; if (j) abrir(j.id); });
 
 /* idioma */
 const menu = $('menu-idioma'), btnIdioma = $('idioma');
