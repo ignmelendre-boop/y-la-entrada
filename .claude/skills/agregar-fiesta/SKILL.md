@@ -14,7 +14,7 @@ Normalmente: el nombre del archivo que subió a `Jodas/` y, a veces, el link de 
 ## Pasos
 
 1. **Encontrá la foto** en `Jodas/` (listá la carpeta) y **miralá** con Read.
-2. **Sacá del flyer** todo lo que se vea: nombre de la fiesta, fecha, horario, lugar, edad (ej. "plus 15" → `15-17`), organizador.
+2. **Sacá del flyer** todo lo que se vea: nombre de la fiesta, fecha, horario, lugar, edad (en la web se muestra como +12 o +15: `edad:'12-15'` = +12, `edad:'15-17'` = +15; ej. "plus 15" → `15-17`), organizador.
 3. **Lo que diga el usuario manda** sobre lo que dice el flyer (ej. si dice otro lugar, usá el suyo).
 4. **Datos que falten:** el usuario pidió que se inventen (horario, edad, descripción). Avisale en la respuesta cuáles inventaste. **Nunca inventes el link**: si no lo pasó, dejá `link:''` (el botón dice "Muy pronto") y pedíselo.
 5. **Año de la fecha:** el flyer suele traer solo día y mes. Usá la próxima vez que caiga esa fecha desde hoy. Si ya pasó y el usuario igual la quiere ver, marcala `ejemplo:true` (las de ejemplo se muestran aunque haya pasado la fecha).

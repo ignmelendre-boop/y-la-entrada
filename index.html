@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>¿Y la entrada?</title>
-<meta name="claude:search" content="Página puente para entradas de fiestas juveniles, pensada para el link de la bio de Instagram: no vende entradas, muestra los flyers de cada fiesta con un cuadrito de fecha (día, número y mes), horario, lugar y edad, y un botón «¡Quiero la mía!» que lleva a la ticketera oficial. En la franja de arriba pasan los flyers de las fiestas en venta, con transición suave y oscurecidos detrás del título. Tiene filtro por edad (12 a 15 y 15 a 17), selector de idioma español o inglés con un globo, y al elegir una fiesta toda la página toma sus colores. Se llama ¿Y la entrada? y tiene un estilo moderno y juvenil con colores azules, grises, blancos y negros, parecido a una app de ticketera.">
+<meta name="claude:search" content="Página puente de entradas oficiales para fiestas +12 y +15, pensada para el link de la bio de Instagram: no vende entradas, muestra los flyers de cada fiesta con un cuadrito de fecha (día, número y mes), horario, lugar y edad, y un botón «¡Quiero la mía!» que lleva a la ticketera oficial. En la franja de arriba pasan los flyers de las fiestas en venta, con transición suave y oscurecidos detrás del título. Tiene filtro por edad (+12 y +15), selector de idioma español o inglés con un globo, y al elegir una fiesta toda la página toma sus colores. Se llama ¿Y la entrada? y tiene un estilo moderno y juvenil con colores azules, grises, blancos y negros, parecido a una app de ticketera.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 40' role='img' aria-label='logo'><defs><linearGradient id='lg-g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23e3f3fd'/><stop offset='.55' stop-color='%23bfe1f6'/><stop offset='1' stop-color='%239ccbea'/></linearGradient><linearGradient id='lg-b' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23fff' stop-opacity='.9'/><stop offset='1' stop-color='%23fff' stop-opacity='.15'/></linearGradient><mask id='lg-m'><rect width='56' height='40' fill='%23fff'/><circle cx='40' cy='1' r='4.5' fill='%23000'/><circle cx='40' cy='39' r='4.5' fill='%23000'/></mask></defs><g mask='url(%23lg-m)'><rect x='1' y='1' width='54' height='38' rx='7' fill='url(%23lg-g)'/><rect x='1.6' y='1.6' width='52.8' height='36.8' rx='6.4' fill='none' stroke='url(%23lg-b)' stroke-width='1.2'/></g><line x1='40' y1='8' x2='40' y2='32' stroke='%2316263a' stroke-width='1.3' stroke-dasharray='2 2.4' stroke-linecap='round' opacity='.45'/><g fill='%2316263a'><path fill-rule='evenodd' d='M7 7h9v9H7zM8.8 8.8v5.4h5.4V8.8z'/><rect x='10.3' y='10.3' width='2.4' height='2.4'/><path fill-rule='evenodd' d='M24 7h9v9h-9zM25.8 8.8v5.4h5.4V8.8z'/><rect x='27.3' y='10.3' width='2.4' height='2.4'/><path fill-rule='evenodd' d='M7 24h9v9H7zM8.8 25.8v5.4h5.4v-5.4z'/><rect x='10.3' y='27.3' width='2.4' height='2.4'/><rect x='18.5' y='7' width='3' height='3' rx='.6'/><rect x='18.5' y='13' width='3' height='3' rx='.6'/><rect x='21.5' y='10' width='2' height='3' rx='.6'/><rect x='7' y='18.5' width='3' height='3' rx='.6'/><rect x='13' y='18.5' width='3' height='3' rx='.6'/><rect x='18.5' y='18.5' width='3' height='3' rx='.6'/><rect x='24' y='18.5' width='3' height='3' rx='.6'/><rect x='30' y='18.5' width='3' height='3' rx='.6'/><rect x='21.5' y='21.5' width='3' height='3' rx='.6'/><rect x='27' y='21.5' width='3' height='3' rx='.6'/><rect x='18.5' y='24.5' width='3' height='3' rx='.6'/><rect x='30' y='24.5' width='3' height='3' rx='.6'/><rect x='24' y='27' width='3' height='3' rx='.6'/><rect x='18.5' y='30' width='3' height='3' rx='.6'/><rect x='27' y='30' width='3' height='3' rx='.6'/><rect x='30' y='30' width='3' height='3' rx='.6'/><path d='M47.5 14.5c.5 3 1.5 4 4.5 4.5-3 .5-4 1.5-4.5 4.5-.5-3-1.5-4-4.5-4.5 3-.5 4-1.5 4.5-4.5z'/></g></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -172,11 +172,11 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
     </header>
     <section class="hero">
       <h1 data-t="titulo">¿A dónde salimos?</h1>
-      <p data-t="bajada">Todas las fiestas en un solo lugar. Elegí la tuya y te llevamos directo a la ticketera oficial.</p>
+      <p data-t="bajada">Entradas oficiales para fiestas +12 y +15. Elegí la tuya y te llevamos directo a la ticketera.</p>
       <div class="filtros" role="group" aria-label="Filtrar por edad" id="filtros">
         <button id="f-todas" data-f="todas" aria-pressed="true" data-t="todas">Todas</button>
-        <button id="f-12-15" data-f="12-15" aria-pressed="false">12 a 15 años</button>
-        <button id="f-15-17" data-f="15-17" aria-pressed="false">15 a 17 años</button>
+        <button id="f-12-15" data-f="12-15" aria-pressed="false">+12</button>
+        <button id="f-15-17" data-f="15-17" aria-pressed="false">+15</button>
       </div>
     </section>
   </div>
@@ -220,7 +220,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 
 <footer>
   <div class="wrap">
-    <span data-t="pie">¿Y la entrada? · el puente a tu entrada</span>
+    <span data-t="pie">¿Y la entrada? · entradas oficiales para fiestas +12 y +15</span>
     <span><span data-t="dudas">Dudas:</span> <a id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a> · <a id="ig2" href="https://instagram.com/" target="_blank" rel="noopener">Instagram</a></span>
   </div>
 </footer>
@@ -252,22 +252,22 @@ const JODAS = [
 const T = {
   es: {
     seguinos:'Seguinos', titulo:'¿A dónde salimos?',
-    bajada:'Todas las fiestas en un solo lugar. Elegí la tuya y te llevamos directo a la ticketera oficial.',
-    todas:'Todas', filtrar:'Filtrar por edad', proximas:'Próximas fiestas', fiestasDe:e => `Fiestas de ${e}`,
+    bajada:'Entradas oficiales para fiestas +12 y +15. Elegí la tuya y te llevamos directo a la ticketera.',
+    todas:'Todas', filtrar:'Filtrar por edad', proximas:'Próximas fiestas', fiestasDe:e => `Fiestas ${e}`,
     vacio:'No hay fiestas para esta edad por ahora.<br>Seguinos en Instagram para enterarte primero.',
     comoH:'Cómo funciona', puenteT:'Acá no se venden entradas.',
     puenteP:'¿Y la entrada? es un puente: juntamos las fiestas en un solo lugar y te pasamos directo a la ticketera oficial de cada una. La compra, el pago y tu entrada son siempre con la ticketera.',
     p1t:'Elegí la fiesta', p1:'Filtrá por tu edad y tocá el flyer para ver fecha, horario y lugar.',
     p2t:'Tocá «¡Quiero la mía!»', p2:'Te pasamos a la ticketera oficial de esa fiesta.',
     p3t:'Comprá en la ticketera', p3:'Pagás ahí y la ticketera te manda tu entrada. En la puerta mostrás el QR y tu DNI.',
-    pie:'¿Y la entrada? · el puente a tu entrada', dudas:'Dudas:',
+    pie:'¿Y la entrada? · entradas oficiales para fiestas +12 y +15', dudas:'Dudas:',
     quiero:'¡Quiero la mía!', pronto:'Muy pronto', agotado:'Agotado', ultimas:'Últimas entradas',
     info:'Info', ejemplo:'Fiesta de ejemplo', ver:n => `Ver ${n}`, flyerDe:n => `Flyer de ${n}`,
     fecha:'Fecha', horario:'Horario', lugar:'Lugar', aConfirmar:'Horario a confirmar',
     rango:(a,b) => `${a} a ${b} h`, desde:a => `desde las ${a} h`, hora:a => `${a} h`,
     aviso:'Te llevamos a la ticketera oficial para comprar.',
     copiar:'Copiar link de esta fiesta', copiado:'¡Link copiado!', cerrar:'Cerrar', idioma:'Idioma',
-    edad:e => e === '12-15' ? '12 a 15 años' : '15 a 17 años',
+    edad:e => e === '12-15' ? '+12' : '+15',
     dias:['dom','lun','mar','mié','jue','vie','sáb'],
     diasL:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
     meses:['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'],
@@ -276,22 +276,22 @@ const T = {
   },
   en: {
     seguinos:'Follow us', titulo:'Where are we going out?',
-    bajada:'Every party in one place. Pick yours and we’ll take you straight to the official ticket site.',
-    todas:'All', filtrar:'Filter by age', proximas:'Upcoming parties', fiestasDe:e => `Parties for ${e}`,
+    bajada:'Official tickets for 12+ and 15+ parties. Pick yours and we’ll take you straight to the ticket site.',
+    todas:'All', filtrar:'Filter by age', proximas:'Upcoming parties', fiestasDe:e => `${e} parties`,
     vacio:'No parties for this age group yet.<br>Follow us on Instagram to hear first.',
     comoH:'How it works', puenteT:'We don’t sell tickets here.',
     puenteP:'¿Y la entrada? is a bridge: we gather the parties in one place and send you straight to each one’s official ticket site. Buying, paying and your ticket are always handled by the ticket site.',
     p1t:'Pick the party', p1:'Filter by your age and tap the flyer to see date, time and place.',
     p2t:'Tap “I want mine!”', p2:'We send you to that party’s official ticket site.',
     p3t:'Buy on the ticket site', p3:'You pay there and they send you your ticket. Show the QR and your ID at the door.',
-    pie:'¿Y la entrada? · your bridge to tickets', dudas:'Questions:',
+    pie:'¿Y la entrada? · official tickets for 12+ and 15+ parties', dudas:'Questions:',
     quiero:'I want mine!', pronto:'Coming soon', agotado:'Sold out', ultimas:'Last tickets',
     info:'Info', ejemplo:'Sample party', ver:n => `See ${n}`, flyerDe:n => `${n} flyer`,
     fecha:'Date', horario:'Time', lugar:'Place', aConfirmar:'Time to be confirmed',
     rango:(a,b) => `${a} to ${b}`, desde:a => `from ${a}`, hora:a => a,
     aviso:'We’ll take you to the official ticket site to buy.',
     copiar:'Copy link to this party', copiado:'Link copied!', cerrar:'Close', idioma:'Language',
-    edad:e => e === '12-15' ? 'Ages 12–15' : 'Ages 15–17',
+    edad:e => e === '12-15' ? '12+' : '15+',
     dias:['sun','mon','tue','wed','thu','fri','sat'],
     diasL:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
     meses:['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'],
