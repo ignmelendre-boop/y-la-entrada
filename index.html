@@ -4,8 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>¿Y la entrada?</title>
-<meta name="claude:search" content="Página puente de entradas oficiales para fiestas +12 y +15, pensada para el link de la bio de Instagram: no vende entradas, muestra los flyers de cada fiesta con un cuadrito de fecha (día, número y mes), horario, lugar y edad, y un botón «¡Quiero la mía!» que lleva a la ticketera oficial. En la franja de arriba pasan los flyers de las fiestas en venta, con transición suave y oscurecidos detrás del título. Tiene filtro por edad (+12 y +15), selector de idioma español o inglés con un globo, y al elegir una fiesta toda la página toma sus colores. Se llama ¿Y la entrada? y tiene un estilo moderno y juvenil con colores azules, grises, blancos y negros, parecido a una app de ticketera.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 56 40' role='img' aria-label='logo'><defs><linearGradient id='lg-g' x1='0' y1='0' x2='1' y2='1'><stop offset='0' stop-color='%23e3f3fd'/><stop offset='.55' stop-color='%23bfe1f6'/><stop offset='1' stop-color='%239ccbea'/></linearGradient><linearGradient id='lg-b' x1='0' y1='0' x2='0' y2='1'><stop offset='0' stop-color='%23fff' stop-opacity='.9'/><stop offset='1' stop-color='%23fff' stop-opacity='.15'/></linearGradient><mask id='lg-m'><rect width='56' height='40' fill='%23fff'/><circle cx='40' cy='1' r='4.5' fill='%23000'/><circle cx='40' cy='39' r='4.5' fill='%23000'/></mask></defs><g mask='url(%23lg-m)'><rect x='1' y='1' width='54' height='38' rx='7' fill='url(%23lg-g)'/><rect x='1.6' y='1.6' width='52.8' height='36.8' rx='6.4' fill='none' stroke='url(%23lg-b)' stroke-width='1.2'/></g><line x1='40' y1='8' x2='40' y2='32' stroke='%2316263a' stroke-width='1.3' stroke-dasharray='2 2.4' stroke-linecap='round' opacity='.45'/><g fill='%2316263a'><path fill-rule='evenodd' d='M7 7h9v9H7zM8.8 8.8v5.4h5.4V8.8z'/><rect x='10.3' y='10.3' width='2.4' height='2.4'/><path fill-rule='evenodd' d='M24 7h9v9h-9zM25.8 8.8v5.4h5.4V8.8z'/><rect x='27.3' y='10.3' width='2.4' height='2.4'/><path fill-rule='evenodd' d='M7 24h9v9H7zM8.8 25.8v5.4h5.4v-5.4z'/><rect x='10.3' y='27.3' width='2.4' height='2.4'/><rect x='18.5' y='7' width='3' height='3' rx='.6'/><rect x='18.5' y='13' width='3' height='3' rx='.6'/><rect x='21.5' y='10' width='2' height='3' rx='.6'/><rect x='7' y='18.5' width='3' height='3' rx='.6'/><rect x='13' y='18.5' width='3' height='3' rx='.6'/><rect x='18.5' y='18.5' width='3' height='3' rx='.6'/><rect x='24' y='18.5' width='3' height='3' rx='.6'/><rect x='30' y='18.5' width='3' height='3' rx='.6'/><rect x='21.5' y='21.5' width='3' height='3' rx='.6'/><rect x='27' y='21.5' width='3' height='3' rx='.6'/><rect x='18.5' y='24.5' width='3' height='3' rx='.6'/><rect x='30' y='24.5' width='3' height='3' rx='.6'/><rect x='24' y='27' width='3' height='3' rx='.6'/><rect x='18.5' y='30' width='3' height='3' rx='.6'/><rect x='27' y='30' width='3' height='3' rx='.6'/><rect x='30' y='30' width='3' height='3' rx='.6'/><path d='M47.5 14.5c.5 3 1.5 4 4.5 4.5-3 .5-4 1.5-4.5 4.5-.5-3-1.5-4-4.5-4.5 3-.5 4-1.5 4.5-4.5z'/></g></svg>">
+<meta name="claude:search" content="Página puente de entradas oficiales para fiestas +12 y +15, pensada para el link de la bio de Instagram: no vende entradas, muestra los flyers de cada fiesta con un cuadrito de fecha (día, número y mes), horario, lugar y edad, y un botón «¡Quiero la mía!» que lleva a la ticketera oficial. En la franja de arriba pasan los flyers de las fiestas en venta, con transición suave y oscurecidos detrás del título. Cada fiesta tiene un recuadro de ubicación que abre Google Maps, Apple Maps o Waze. Tiene filtro por edad (+12 y +15), selector de idioma español o inglés con un globo, y al elegir una fiesta toda la página toma sus colores. Se llama ¿Y la entrada? y tiene un estilo moderno y juvenil con colores azules, grises, blancos y negros, parecido a una app de ticketera.">
+<link rel="icon" type="image/png" sizes="64x64" href="icono-64.png">
+<link rel="apple-touch-icon" href="icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
@@ -136,6 +137,21 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 .filas div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .filas dt{color:var(--muted)}
 .filas dd{margin:0;font-weight:700}
+.ubic{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--pink) 6%,var(--card))}
+.ubic-top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px;text-decoration:none;color:inherit}
+.ubic-top:hover{background:color-mix(in srgb,var(--pink) 10%,var(--card))}
+.ubic-top>svg{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--pink);color:var(--pink)}
+.ubic-top>svg path{fill:#fff}.ubic-top>svg circle{fill:var(--pink)}
+.ubic-top>span{display:grid;line-height:1.3}
+.ubic-top small{font-size:13px;color:var(--muted)}
+.ubic-top b{font-size:17px}
+.ubic-top>span>span{color:var(--muted);font-size:15px}
+.ubic-top em{font-style:normal;font-weight:800;font-size:14px;color:var(--pink);white-space:nowrap}
+.ubic-apps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+.ubic-apps span{margin-right:4px}
+.ubic-apps a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
+.ubic-apps a:hover{border-color:var(--pink)}
+@media(max-width:480px){.ubic-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ubic-apps span{grid-column:1/-1}.ubic-apps a{justify-content:center;padding:0 6px;white-space:nowrap}.ubic-top em{font-size:13px}}
 .det-info .comprar{min-height:56px;font-size:17px}
 .aviso{margin:0;font-size:13px;color:var(--muted);text-align:center}
 .compartir{min-height:46px;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:800}
@@ -164,7 +180,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
           <button id="l-es" data-l="es">Español</button>
           <button id="l-en" data-l="en">English</button>
         </div>
-        <a class="ig" id="ig" href="https://www.instagram.com/yleoficial/" target="_blank" rel="noopener">
+        <a class="ig" id="ig" href="https://www.instagram.com/ylaentrada.uy/" target="_blank" rel="noopener">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
           <span data-t="seguinos">Seguinos</span>
         </a>
@@ -221,7 +237,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 <footer>
   <div class="wrap">
     <span data-t="pie">¿Y la entrada? · entradas oficiales para fiestas +12 y +15</span>
-    <span><span data-t="dudas">Dudas:</span> <a id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a> · <a id="ig2" href="https://www.instagram.com/yleoficial/" target="_blank" rel="noopener">Instagram</a></span>
+    <span><span data-t="dudas">Dudas:</span> <a id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a> · <a id="ig2" href="https://www.instagram.com/ylaentrada.uy/" target="_blank" rel="noopener">Instagram</a></span>
   </div>
 </footer>
 
@@ -241,7 +257,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
      fondo = [fondo claro, fondo oscuro]). Si no tiene tema, se usan los colores de siempre.
    ejemplo:true marca una fiesta de muestra (se muestra aunque su fecha ya haya pasado).
    Las demás fiestas cuya fecha ya pasó se ocultan solas. */
-const INSTAGRAM = 'https://www.instagram.com/yleoficial/';
+const INSTAGRAM = 'https://www.instagram.com/ylaentrada.uy/';
 const WHATSAPP  = 'https://wa.me/';
 const JODAS = [
   {id:'mega-wonder', ejemplo:true, nombre:'Mega Wonder', fecha:'2026-12-11', desde:'20:00', hasta:'02:00', lugar:'Montevideo Music Box', zona:'Montevideo', edad:'15-17', link:'', estado:'', flyer:'Jodas/mEGA WONDER.jpeg', colores:['#5a1a8c','#14061f'], tema:{principal:'#22093b', boton:'#8b35e6', brillo:'#ead9ff', fondo:['#f4eefb','#14061f']}, info:'La Mega Wonder llega al MMBox: DJs, show de luces y una noche mega.', info_en:'Mega Wonder comes to MMBox: DJs, a light show and one mega night.'}
@@ -263,7 +279,7 @@ const T = {
     pie:'¿Y la entrada? · entradas oficiales para fiestas +12 y +15', dudas:'Dudas:',
     quiero:'¡Quiero la mía!', pronto:'Muy pronto', agotado:'Agotado', ultimas:'Últimas entradas',
     info:'Info', ejemplo:'Fiesta de ejemplo', ver:n => `Ver ${n}`, flyerDe:n => `Flyer de ${n}`,
-    fecha:'Fecha', horario:'Horario', lugar:'Lugar', aConfirmar:'Horario a confirmar',
+    fecha:'Fecha', horario:'Horario', lugar:'Lugar', aConfirmar:'Horario a confirmar', ubicacion:'Ubicación', abrirCon:'Abrir con', llegar:'Cómo llegar',
     rango:(a,b) => `${a} a ${b} h`, desde:a => `desde las ${a} h`, hora:a => `${a} h`,
     aviso:'Te llevamos a la ticketera oficial para comprar.',
     copiar:'Copiar link de esta fiesta', copiado:'¡Link copiado!', cerrar:'Cerrar', idioma:'Idioma',
@@ -287,7 +303,7 @@ const T = {
     pie:'¿Y la entrada? · official tickets for 12+ and 15+ parties', dudas:'Questions:',
     quiero:'I want mine!', pronto:'Coming soon', agotado:'Sold out', ultimas:'Last tickets',
     info:'Info', ejemplo:'Sample party', ver:n => `See ${n}`, flyerDe:n => `${n} flyer`,
-    fecha:'Date', horario:'Time', lugar:'Place', aConfirmar:'Time to be confirmed',
+    fecha:'Date', horario:'Time', lugar:'Place', aConfirmar:'Time to be confirmed', ubicacion:'Location', abrirCon:'Open with', llegar:'Get directions',
     rango:(a,b) => `${a} to ${b}`, desde:a => `from ${a}`, hora:a => a,
     aviso:'We’ll take you to the official ticket site to buy.',
     copiar:'Copy link to this party', copiado:'Link copied!', cerrar:'Close', idioma:'Language',
@@ -314,6 +330,21 @@ const larga = j => L().larga(fecha(j.fecha), L());
 const horario = j => j.desde ? (j.hasta ? L().rango(j.desde, j.hasta) : L().desde(j.desde)) : L().aConfirmar;
 const donde = j => j.zona ? `${j.lugar}, ${j.zona}` : j.lugar;
 const info = j => (lang === 'en' && j.info_en) || j.info;
+/* ubicación: links a las apps de mapas (usa direccion si la hay, si no lugar + zona) */
+const mapaQ = j => encodeURIComponent(j.direccion ? `${j.lugar}, ${j.direccion}` : donde(j));
+const mapas = j => [
+  [`https://www.google.com/maps/search/?api=1&query=${mapaQ(j)}`, 'Google Maps'],
+  [`https://maps.apple.com/?q=${mapaQ(j)}`, 'Apple Maps'],
+  [`https://waze.com/ul?q=${mapaQ(j)}&navigate=yes`, 'Waze']
+];
+const ubicacion = j => { const m = mapas(j); return `<div class="ubic">
+  <a class="ubic-top" href="${m[0][0]}" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
+    <span><small>${L().ubicacion}</small><b>${esc(j.lugar)}</b><span>${esc(j.direccion || j.zona || '')}</span></span>
+    <em>${L().llegar}</em>
+  </a>
+  <div class="ubic-apps"><span>${L().abrirCon}</span>${m.map(([u,n]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
+</div>`; };
 
 const proximas = JODAS.filter(j => j.ejemplo || fecha(j.fecha) >= hoy);
 
@@ -440,8 +471,8 @@ function abrir(id) {
       <dl class="filas">
         <div><dt>${L().fecha}</dt><dd>${larga(j)}</dd></div>
         <div><dt>${L().horario}</dt><dd>${esc(horario(j))}</dd></div>
-        <div><dt>${L().lugar}</dt><dd>${esc(donde(j))}</dd></div>
       </dl>
+      ${ubicacion(j)}
       <p style="margin:0">${esc(info(j))}</p>
       ${boton(j)}
       ${j.link && j.estado !== 'agotado' ? `<p class="aviso">${L().aviso}</p>` : ''}

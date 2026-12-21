@@ -32,6 +32,7 @@ Normalmente: el nombre del archivo que subió a `Jodas/` y, a veces, el link de 
    {id:'nombre-fiesta', nombre:'Nombre Fiesta', fecha:'AAAA-MM-DD', desde:'20:00', hasta:'02:00', lugar:'Lugar', zona:'Ciudad', edad:'15-17', link:'https://...', estado:'', flyer:'Jodas/archivo.jpg', colores:['#...','#...'], tema:{principal:'#...', boton:'#...', brillo:'#...', fondo:['#...','#...']}, info:'...', info_en:'...'},
    ```
    `estado`: `''`, `'ultimas'` (últimas entradas) o `'agotado'`.
+   Opcional: `direccion:'Calle 1234, Ciudad'` para que el recuadro de ubicación (Google Maps, Apple Maps, Waze) apunte exacto. Sin dirección busca "lugar, zona". No inventes direcciones.
 
 10. **Revisá el script**: extraé el `<script>` y corré `node --check` sobre él.
 11. **Actualizá la vista previa en claude.ai**: la web también vive como artifact con slug `a2deebdb-25e5-4e75-abe4-5e9b5593a4a4`. Leé la versión actual (get_artifact) y publicá con `publish_files`: `index.html` y la foto nueva con su misma ruta (`as: "Jodas/<archivo>"`).
