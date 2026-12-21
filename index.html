@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>¿Y la entrada?</title>
-<meta name="claude:search" content="Página puente de entradas oficiales para fiestas +12 y +15, pensada para el link de la bio de Instagram: no vende entradas, muestra los flyers de cada fiesta con un cuadrito de fecha (día, número y mes), horario, lugar y edad, y un botón «¡Quiero la mía!» que lleva a la ticketera oficial. En la franja de arriba pasan los flyers de las fiestas en venta, con transición suave y oscurecidos detrás del título. Cada fiesta tiene un recuadro de ubicación que abre Google Maps, Apple Maps o Waze. Tiene filtro por edad (+12 y +15), selector de idioma español o inglés con un globo, y al elegir una fiesta toda la página toma sus colores. Se llama ¿Y la entrada? y tiene un estilo moderno y juvenil con colores azules, grises, blancos y negros, parecido a una app de ticketera.">
+<meta name="claude:search" content="Página puente de entradas oficiales para fiestas +12 y +15, pensada para el link de la bio de Instagram: no vende entradas, muestra los flyers de cada fiesta con un cuadrito de fecha (día, número y mes), horario, lugar y edad, y un botón «¡Quiero la mía!» que lleva a la ticketera oficial. En la franja de arriba pasan los flyers de las fiestas en venta, con transición suave y oscurecidos detrás del título. Cada fiesta tiene un recuadro de ubicación estilo Google Maps, con el mapa, el lugar, un botón Cómo llegar y opciones para abrir Google Maps, Apple Maps o Waze. Tiene filtro por edad (+12 y +15), selector de idioma español o inglés con un globo, y al elegir una fiesta toda la página toma sus colores. Se llama ¿Y la entrada? y tiene un estilo moderno y juvenil con colores azules, grises, blancos y negros, parecido a una app de ticketera.">
 <link rel="icon" type="image/png" sizes="64x64" href="icono-64.png">
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -137,21 +137,22 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 .filas div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .filas dt{color:var(--muted)}
 .filas dd{margin:0;font-weight:700}
-.ubic{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:color-mix(in srgb,var(--pink) 6%,var(--card))}
-.ubic-top{display:grid;grid-template-columns:44px minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px;text-decoration:none;color:inherit}
-.ubic-top:hover{background:color-mix(in srgb,var(--pink) 10%,var(--card))}
-.ubic-top>svg{width:44px;height:44px;padding:10px;border-radius:14px;background:var(--pink);color:var(--pink)}
-.ubic-top>svg path{fill:#fff}.ubic-top>svg circle{fill:var(--pink)}
-.ubic-top>span{display:grid;line-height:1.3}
-.ubic-top small{font-size:13px;color:var(--muted)}
-.ubic-top b{font-size:17px}
-.ubic-top>span>span{color:var(--muted);font-size:15px}
-.ubic-top em{font-style:normal;font-weight:800;font-size:14px;color:var(--pink);white-space:nowrap}
+.ubic{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 1px 2px rgba(17,19,24,.06),0 8px 20px -14px rgba(17,19,24,.3)}
+.ubic-mapa{position:relative;height:170px;background:#e8eaed}
+.ubic-mapa iframe{display:block;width:100%;height:100%;border:0}
+.ubic-mapa a{position:absolute;inset:0}
+.ubic-info{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:12px;padding:14px}
+.ubic-info div{display:grid;line-height:1.3}
+.ubic-info b{font-size:17px}
+.ubic-info span{color:var(--muted);font-size:14px}
+.ubic-ir{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#1a73e8;color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.ubic-ir:hover{background:#1765cc}
+.ubic-ir svg{width:18px;height:18px;flex:none}
 .ubic-apps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .ubic-apps span{margin-right:4px}
 .ubic-apps a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
-.ubic-apps a:hover{border-color:var(--pink)}
-@media(max-width:480px){.ubic-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ubic-apps span{grid-column:1/-1}.ubic-apps a{justify-content:center;padding:0 6px;white-space:nowrap}.ubic-top em{font-size:13px}}
+.ubic-apps a:hover{border-color:#1a73e8}
+@media(max-width:480px){.ubic-mapa{height:150px}.ubic-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ubic-apps span{grid-column:1/-1}.ubic-apps a{justify-content:center;padding:0 6px;white-space:nowrap}}
 .det-info .comprar{min-height:56px;font-size:17px}
 .aviso{margin:0;font-size:13px;color:var(--muted);text-align:center}
 .compartir{min-height:46px;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:800}
@@ -260,7 +261,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 const INSTAGRAM = 'https://www.instagram.com/ylaentrada.uy/';
 const WHATSAPP  = 'https://wa.me/';
 const JODAS = [
-  {id:'mega-wonder', ejemplo:true, nombre:'Mega Wonder', fecha:'2026-12-11', desde:'20:00', hasta:'02:00', lugar:'Museo Oceanográfico', zona:'Rambla, Montevideo', edad:'15-17', link:'', estado:'', flyer:'Jodas/mEGA WONDER.jpeg', colores:['#5a1a8c','#14061f'], tema:{principal:'#22093b', boton:'#8b35e6', brillo:'#ead9ff', fondo:['#f4eefb','#14061f']}, info:'La Mega Wonder llega a la Rambla, en el Museo Oceanográfico: DJs, show de luces y una noche mega.', info_en:'Mega Wonder comes to the Rambla, at the Oceanographic Museum: DJs, a light show and one mega night.'}
+  {id:'mega-wonder', ejemplo:true, nombre:'Mega Wonder', fecha:'2026-12-11', desde:'20:00', hasta:'02:00', lugar:'Museo Oceanográfico', zona:'Rambla, Montevideo', direccion:'Rambla República de Chile 4215, Montevideo', edad:'15-17', link:'', estado:'', flyer:'Jodas/mEGA WONDER.jpeg', colores:['#5a1a8c','#14061f'], tema:{principal:'#22093b', boton:'#8b35e6', brillo:'#ead9ff', fondo:['#f4eefb','#14061f']}, info:'La Mega Wonder llega a la Rambla, en el Museo Oceanográfico: DJs, show de luces y una noche mega.', info_en:'Mega Wonder comes to the Rambla, at the Oceanographic Museum: DJs, a light show and one mega night.'}
 ];
 /* ====== hasta acá ====== */
 
@@ -337,12 +338,16 @@ const mapas = j => [
   [`https://maps.apple.com/?q=${mapaQ(j)}`, 'Apple Maps'],
   [`https://waze.com/ul?q=${mapaQ(j)}&navigate=yes`, 'Waze']
 ];
+/* recuadro estilo ficha de Google Maps: mapa real arriba, nombre y dirección, botón Cómo llegar */
 const ubicacion = j => { const m = mapas(j); return `<div class="ubic">
-  <a class="ubic-top" href="${m[0][0]}" target="_blank" rel="noopener">
-    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z" fill="currentColor"/><circle cx="12" cy="10" r="2.6" fill="#fff"/></svg>
-    <span><small>${L().ubicacion}</small><b>${esc(j.lugar)}</b><span>${esc(j.direccion || j.zona || '')}</span></span>
-    <em>${L().llegar}</em>
-  </a>
+  <div class="ubic-mapa">
+    <iframe src="https://maps.google.com/maps?q=${mapaQ(j)}&z=15&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="${esc(L().ubicacion)}: ${esc(j.lugar)}" tabindex="-1"></iframe>
+    <a href="${m[0][0]}" target="_blank" rel="noopener" aria-label="${esc(L().ubicacion)}: ${esc(j.lugar)} (Google Maps)"></a>
+  </div>
+  <div class="ubic-info">
+    <div><b>${esc(j.lugar)}</b><span>${esc(j.direccion || j.zona || '')}</span></div>
+    <a class="ubic-ir" href="https://www.google.com/maps/dir/?api=1&destination=${mapaQ(j)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z" fill="currentColor"/></svg>${L().llegar}</a>
+  </div>
   <div class="ubic-apps"><span>${L().abrirCon}</span>${m.map(([u,n]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
 </div>`; };
 
