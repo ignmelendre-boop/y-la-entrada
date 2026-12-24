@@ -21,7 +21,7 @@ Con eso la página arma sola, sin tocar nada más:
 - **Tarjeta**: flyer horizontal, cuadrito de fecha (día / número / mes), etiqueta +12 o +15, nombre, lugar y botones «¡Quiero la mía!» + Info.
 - **Ficha** (al tocar el flyer): fecha larga, horario, **recuadro de ubicación estilo Google Maps** (mapa real, nombre, dirección, botón azul «Cómo llegar», y «Abrir con» Google Maps / Apple Maps / Waze), descripción, botón de compra y «Copiar link de esta fiesta».
 - **Ambiente**: al elegirla, toda la página toma los colores de `tema`.
-- **Cinta**: su nombre se suma a la cinta (con 2 fiestas o más). La cabecera NO usa flyers: pasa las fotos de `PORTADA` (carpeta `Portada/`), que elige el usuario.
+- **Cabecera**: NO usa flyers: pasa las fotos de `PORTADA` (carpeta `Portada/`), que elige el usuario.
 - **Inglés**: todo se traduce solo; solo hay que escribir `info_en`.
 
 ## Qué te pasa el usuario
@@ -49,6 +49,8 @@ Datos sueltos (nombre, fecha, lugar, edad, link) y/o el nombre del flyer que sub
 7. **Descripción** corta y con onda: `info` en español rioplatense y `info_en` en inglés. Usá "fiesta", no "joda".
 8. **Insertá el bloque** en `JODAS` (la página las separa sola en los grupos +12 y +15 según `edad`), en el orden en que tiene que aparecer (si no dice, después de las reales que ya hay y antes de las de ejemplo). `id` en minúsculas con guiones, sin acentos. `estado`: `''`, `'ultimas'` (últimas entradas) o `'agotado'`.
 9. **Revisá el script**: extraé el `<script>` de `index.html` y corré `node --check` sobre él.
+   - **Página para compartir**: corré `node .claude/skills/agregar-fiesta/paginas-compartir.js`. Crea `f/<id>.html` con la vista previa de la fiesta (su flyer) para WhatsApp e Instagram; el botón Compartir usa ese link.
+   - **Nunca pongas `ejemplo:true`** en una fiesta real (muestra "Fiesta de ejemplo"). Campos opcionales: `organiza` (aparece en la ficha) y `encuadre` (ej. `'center 30%'`) si el flyer no es horizontal y se recorta mal en la tarjeta.
 10. **Subí a GitHub** (así Vercel actualiza la web sola): `git add -A`, commit en español con el nombre de la fiesta, `git push`. El remoto `origin` ya está configurado (repo `ignmelendre-boop/y-la-entrada`).
 11. **Vista previa en claude.ai**: artifact slug `a2deebdb-25e5-4e75-abe4-5e9b5593a4a4`. Leé la versión actual (get_artifact) y publicá con `publish_files`: `index.html` y el flyer nuevo con su misma ruta (`as: "Jodas/<archivo>"`).
 12. **Respondé corto** en español: qué datos tomaste del flyer y cuáles del usuario, cuáles inventaste, qué falta (link, dirección, flyer) y que ya está subido.
