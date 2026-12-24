@@ -9,11 +9,26 @@
 <link rel="apple-touch-icon" href="icono-180.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Rubik:wght@900&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<meta name="description" content="Entradas oficiales para fiestas +12 y +15. Elegí tu fiesta y te llevamos directo a la ticketera oficial.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="¿Y la entrada?">
+<meta property="og:title" content="¿Y la entrada? · ¿A dónde salimos?">
+<meta property="og:description" content="Entradas oficiales para fiestas +12 y +15. Elegí tu fiesta y te llevamos directo a la ticketera oficial.">
+<meta property="og:url" content="https://y-la-entrada.vercel.app/">
+<meta property="og:image" content="https://y-la-entrada.vercel.app/LOGO.png">
+<meta property="og:image:width" content="1080">
+<meta property="og:image:height" content="1080">
+<meta property="og:locale" content="es_UY">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#111318">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;800&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@900&text=%C2%BFY%20laentrd%3F&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#f2f3f5,#0b0d12);--ink:light-dark(#111318,#f2f3f5);--muted:light-dark(#5b616e,#9aa1ad);
 --blue:#111318;--pink:#2457ff;--sun:#dfe3ea;--night:#0b0d12;
+--on-blue:#fff;--on-pink:#fff;--on-sun:#111318;--acento:var(--pink);
+--r:22px;--r-s:14px;
 --card:light-dark(#ffffff,color-mix(in srgb,var(--night),#fff 8%));--line:light-dark(#dde0e6,color-mix(in srgb,var(--night),#fff 18%))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -37,7 +52,7 @@ body,.top,.cinta,.pasos,.pasos li,footer,.card,.comprar,.edad,.filtros button,.d
 .fondo .slide.on>*{animation:zoom 10s ease-out both}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--blue),transparent 30%),linear-gradient(90deg,var(--blue) 0%,color-mix(in srgb,var(--blue) 84%,transparent) 40%,color-mix(in srgb,var(--blue) 30%,transparent) 100%)}
-@media(max-width:700px){.fondo::after{background:linear-gradient(0deg,var(--blue) 0%,color-mix(in srgb,var(--blue) 84%,transparent) 55%,color-mix(in srgb,var(--blue) 66%,transparent) 100%)}}
+@media(max-width:700px){.fondo::after{background:linear-gradient(0deg,var(--blue) 0%,color-mix(in srgb,var(--blue) 80%,transparent) 50%,color-mix(in srgb,var(--blue) 46%,transparent) 100%)}}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:16px}
 .logo{font:900 clamp(21px,5.6vw,32px)/1 Rubik,"Arial Black",system-ui,sans-serif;letter-spacing:-.01em;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.2);white-space:nowrap;display:flex;align-items:center;gap:10px;text-decoration:none}
 .logo svg{width:50px;height:36px;flex:none;filter:drop-shadow(0 3px 6px rgba(0,0,0,.35))}
@@ -54,11 +69,12 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 @media(max-width:430px){.ig{padding:0 13px}.ig span{display:none}}
 @media(max-width:430px){.logo svg{width:39px;height:28px}}@media(max-width:370px){.logo svg{display:none}}
 .hero{padding-block:clamp(20px,5vw,56px) clamp(28px,5vw,56px);display:grid;gap:20px}
-.hero h1{font-size:clamp(38px,8vw,76px);font-weight:800;max-width:12ch}
-.hero p{margin:0;max-width:46ch;font-size:17px;color:#fff;opacity:.92}
+.hero h1{font-size:clamp(38px,8vw,76px);font-weight:800;max-width:12ch;text-wrap:balance;text-shadow:0 2px 18px rgba(0,0,0,.45)}
+.hero p{margin:0;max-width:46ch;font-size:17px;color:#fff;text-shadow:0 1px 10px rgba(0,0,0,.5)}
 .filtros{display:flex;flex-wrap:wrap;gap:8px}
+.filtros[hidden],.cinta[hidden]{display:none}
 .filtros button{min-height:46px;padding:0 20px;border-radius:999px;border:2px solid rgba(255,255,255,.55);background:transparent;color:#fff;font-weight:800;font-size:16px}
-.filtros button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:#111318}
+.filtros button[aria-pressed=true]{background:var(--sun);border-color:var(--sun);color:var(--on-sun)}
 @media(max-width:600px){
   .hero{gap:16px;padding-block:12px 24px}
   .filtros{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:4px;border-radius:999px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.14)}
@@ -69,7 +85,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 .cinta{background:var(--sun);color:#111318;overflow:hidden;white-space:nowrap;font:800 16px/1 Unbounded,system-ui,sans-serif;padding:13px 0;border-block:2px solid #111318}
 .cinta div{display:inline-block;animation:corre 32s linear infinite}
 .cinta span{margin-right:24px}
-.cinta svg{width:13px;height:13px;fill:var(--pink);margin-right:24px;vertical-align:-1px}
+.cinta svg{width:13px;height:13px;fill:var(--acento);margin-right:24px;vertical-align:-1px}
 @keyframes corre{to{transform:translateX(-50%)}}
 
 /* listado */
@@ -78,36 +94,51 @@ main{padding-block:clamp(28px,4vw,56px)}
 .encabezado h2{font-size:clamp(26px,4vw,38px)}
 .nota{margin:0;font-size:13px;color:var(--muted)}
 .grilla{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.card{background:var(--card);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(17,19,24,.35)}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(17,19,24,.35)}
 .flyer{display:block;width:100%;aspect-ratio:1200/628;padding:0;border:0;background:#0b0d12;position:relative}
 .flyer svg,.flyer img{display:block;width:100%;height:100%;object-fit:cover}
-.dia{position:absolute;top:12px;left:12px;width:60px;padding:7px 0 8px;border-radius:14px;background:#fff;color:#111318;display:grid;justify-items:center;line-height:1;box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
+.dia{position:absolute;top:12px;left:12px;width:60px;padding:7px 0 8px;border-radius:var(--r-s);background:#fff;color:#111318;display:grid;justify-items:center;line-height:1;box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
 .dia span{font-size:13px;font-weight:800;text-transform:uppercase}
-.dia b{font:800 26px/1.05 Unbounded,system-ui,sans-serif;color:var(--pink);margin-block:2px}
-.tag{position:absolute;top:12px;right:12px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;background:var(--sun);color:#111318}
-.tag.off{background:#111318;color:#fff}
+.dia b{font:800 26px/1.05 Unbounded,system-ui,sans-serif;color:var(--acento);margin-block:2px}
+.tag{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;background:var(--pink);color:var(--on-pink);box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
+.tag.off{background:var(--blue);color:var(--on-blue)}
 .info{padding:12px 16px;display:grid;gap:4px;flex:1}
 .fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
-.edad{justify-self:start;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px;background:var(--pink);color:#fff}
-.edad.e15-17{background:var(--blue);color:#fff}
+.edad{justify-self:start;padding:4px 10px;border-radius:999px;font-weight:800;font-size:13px;background:var(--pink);color:var(--on-pink)}
+.edad.e15-17{background:var(--blue);color:var(--on-blue)}
 .info h3{font-size:19px;margin-top:2px}
 .info p{margin:0}
 .dato{font-weight:700}
 .lugar{color:var(--muted)}
 .acciones{display:flex;gap:8px;padding:0 16px 16px}
-.comprar{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;border-radius:14px;background:var(--pink);color:#fff;font-weight:800;font-size:16px;text-decoration:none;border:0}
+.comprar{flex:1;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 16px;border-radius:var(--r-s);background:var(--pink);color:var(--on-pink);font-weight:800;font-size:16px;text-decoration:none;border:0}
 .comprar:hover{filter:brightness(1.08)}
-.comprar[aria-disabled=true]{background:var(--line);color:var(--muted);pointer-events:none}
-.ver{min-height:46px;padding:0 16px;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:800}
-.card.elegida{outline:3px solid var(--blue);outline-offset:3px}
-.vacio{grid-column:1/-1;text-align:center;padding:48px 16px;border:2px dashed var(--line);border-radius:22px;color:var(--muted)}
+.comprar[aria-disabled=true]{background:var(--line);color:var(--ink);pointer-events:none}
+.comprar.alt{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--pink)}
+.comprar.alt:hover{filter:none;background:color-mix(in srgb,var(--pink) 10%,transparent)}
+.comprar svg{width:18px;height:18px;flex:none}
+.ver{min-height:46px;padding:0 16px;border-radius:var(--r-s);border:2px solid var(--line);background:transparent;font-weight:800}
+.vacio{grid-column:1/-1;display:grid;justify-items:center;gap:12px;text-align:center;padding:clamp(36px,6vw,64px) 20px;border:2px dashed var(--line);border-radius:var(--r);background:var(--card)}
+.vacio>svg{width:72px;height:52px;margin-bottom:4px}
+.vacio h3{font-size:clamp(21px,3vw,28px);max-width:20ch;text-wrap:balance}
+.vacio p{margin:0;max-width:42ch;color:var(--muted)}
+.vacio .acciones{padding:8px 0 0;flex-wrap:wrap;justify-content:center}
+.vacio .comprar{flex:none}
+@media(min-width:900px){
+  .grilla.una{grid-template-columns:minmax(0,1fr)}
+  .grilla.una .card{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:1fr auto}
+  .grilla.una .flyer{grid-row:1/3;height:100%}
+  .grilla.una .info{padding:28px 28px 12px;align-content:center;gap:8px}
+  .grilla.una .info h3{font-size:clamp(26px,2.6vw,36px)}
+  .grilla.una .acciones{padding:0 28px 28px}
+  .grilla.dos{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 
 /* cómo funciona */
 .pasos{background:var(--night);color:#fff;padding-block:clamp(36px,5vw,72px)}
-.pasos h2{font-size:clamp(26px,4vw,38px);margin-bottom:16px}
-.puente{display:grid;gap:8px;max-width:62ch;margin:0 0 24px;font-size:17px;color:#d9dde4}
-.puente strong{font:800 clamp(20px,2.6vw,26px)/1.2 Unbounded,system-ui,sans-serif;color:var(--sun)}
-.puente p{margin:0}
+.pasos h2{font-size:clamp(26px,4vw,38px);margin-bottom:14px;max-width:18ch;text-wrap:balance}
+.puente{max-width:62ch;margin:0 0 28px;font-size:17px;color:#d9dde4}
+.pasos .i-a{fill:var(--pink)}.pasos .i-b{fill:var(--sun)}.pasos .i-c{fill:var(--on-pink)}.pasos .i-d{fill:var(--on-sun)}.pasos .i-e{stroke:var(--on-pink)}
 .pasos ol{list-style:none;margin:0;padding:0;display:grid}
 .pasos li{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;row-gap:2px;padding-block:14px;align-content:start}
 .pasos li svg{width:44px;height:44px;grid-row:span 2}
@@ -124,10 +155,10 @@ main{padding-block:clamp(28px,4vw,56px)}
 footer{background:var(--night);color:#aab1bd;border-top:1px solid color-mix(in srgb,var(--night),#fff 14%);padding-block:28px max(28px,env(safe-area-inset-bottom));font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 footer a{color:#fff;font-weight:700;text-underline-offset:3px}
-::selection{background:var(--pink);color:#fff}
+::selection{background:var(--pink);color:var(--on-pink)}
 
 /* detalle */
-dialog{border:0;padding:0;width:min(680px,100% - 24px);max-height:calc(100% - 24px);border-radius:26px;background:var(--card);color:var(--ink);overflow:auto}
+dialog{border:0;padding:0;width:min(680px,100% - 24px);max-height:calc(100% - 24px);border-radius:var(--r);background:var(--card);color:var(--ink);overflow:auto}
 dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 .det{display:grid;grid-template-columns:minmax(0,1fr)}
 .det .flyer{cursor:default}
@@ -137,7 +168,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 .filas div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:8px;padding-bottom:10px;border-bottom:1px solid var(--line)}
 .filas dt{color:var(--muted)}
 .filas dd{margin:0;font-weight:700}
-.ubic{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:var(--card);box-shadow:0 1px 2px rgba(17,19,24,.06),0 8px 20px -14px rgba(17,19,24,.3)}
+.ubic{border:1px solid var(--line);border-radius:var(--r-s);overflow:hidden;background:var(--card);box-shadow:0 1px 2px rgba(17,19,24,.06),0 8px 20px -14px rgba(17,19,24,.3)}
 .ubic-mapa{position:relative;height:170px;background:#e8eaed}
 .ubic-mapa iframe{display:block;width:100%;height:100%;border:0}
 .ubic-mapa a{position:absolute;inset:0}
@@ -145,20 +176,32 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 .ubic-info div{display:grid;line-height:1.3}
 .ubic-info b{font-size:17px}
 .ubic-info span{color:var(--muted);font-size:14px}
-.ubic-ir{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:#1a73e8;color:#fff;font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
-.ubic-ir:hover{background:#1765cc}
-.ubic-ir svg{width:18px;height:18px;flex:none}
+.ubic-ir{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:999px;background:color-mix(in srgb,var(--pink) 12%,var(--card));border:1px solid color-mix(in srgb,var(--pink) 35%,var(--card));color:var(--ink);font-weight:800;font-size:15px;text-decoration:none;white-space:nowrap}
+.ubic-ir:hover{background:color-mix(in srgb,var(--pink) 20%,var(--card))}
+.ubic-ir svg{width:18px;height:18px;flex:none;color:var(--acento)}
 .ubic-apps{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:10px 14px 14px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
 .ubic-apps span{margin-right:4px}
 .ubic-apps a{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-weight:700;text-decoration:none}
-.ubic-apps a:hover{border-color:#1a73e8}
-@media(max-width:480px){.ubic-mapa{height:150px}.ubic-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ubic-apps span{grid-column:1/-1}.ubic-apps a{justify-content:center;padding:0 6px;white-space:nowrap}}
-.det-info .comprar{min-height:56px;font-size:17px}
-.aviso{margin:0;font-size:13px;color:var(--muted);text-align:center}
-.compartir{min-height:46px;border-radius:14px;border:2px solid var(--line);background:transparent;font-weight:800}
-.cerrar{position:absolute;top:16px;right:16px;width:44px;height:44px;border-radius:50%;border:0;background:var(--bg);display:grid;place-items:center}
+.ubic-apps a:hover{border-color:var(--pink)}
+@media(max-width:480px){.ubic-mapa{height:150px}}
+.det-top{position:sticky;top:0;height:0;z-index:3}
+.cerrar{position:absolute;top:12px;right:12px;width:44px;height:44px;border-radius:50%;border:0;background:var(--card);color:var(--ink);display:grid;place-items:center;box-shadow:0 4px 14px -4px rgba(0,0,0,.5)}
 .cerrar svg{width:20px;height:20px}
-@media(max-width:719px){dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:26px 26px 0 0;max-height:94%}}
+.agarre{display:none}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.det .tag{top:auto;bottom:12px}
+.edad-fila dd{display:grid;gap:2px}
+.edad-fila small{font-weight:500;color:var(--muted);font-size:14px}
+.det-cta{position:sticky;bottom:0;z-index:2;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;padding:12px 24px max(14px,env(safe-area-inset-bottom));background:var(--card);border-top:1px solid var(--line)}
+.det-cta .comprar{min-height:56px;font-size:17px}
+.aviso{grid-column:1/-1;margin:0;font-size:13px;color:var(--muted);text-align:center}
+.compartir{display:inline-flex;align-items:center;gap:8px;min-height:56px;padding:0 16px;border-radius:var(--r-s);border:2px solid var(--line);background:transparent;font-weight:800;color:var(--ink)}
+.compartir svg{width:20px;height:20px;flex:none}
+@media(max-width:400px){.compartir span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}.compartir{padding:0;width:56px;justify-content:center}}
+@media(max-width:719px){
+  dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:var(--r) var(--r) 0 0;max-height:94%}
+  .agarre{display:block;position:absolute;top:8px;left:50%;translate:-50% 0;width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.85);box-shadow:0 1px 6px rgba(0,0,0,.5)}
+}
 @media(prefers-reduced-motion:reduce){.cinta div{animation:none;padding-left:16px}.fondo .slide{transition:none}.fondo .slide.on>*{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
@@ -173,7 +216,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
         ¿Y la entrada?
       </a>
       <div class="acc">
-        <button class="idioma" id="idioma" aria-haspopup="true" aria-expanded="false" aria-controls="menu-idioma" aria-label="Idioma">
+        <button class="idioma" id="idioma" aria-haspopup="true" aria-expanded="false" aria-controls="menu-idioma" aria-label="Idioma: Español">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.5 12h19M12 2.5c2.6 2.7 3.9 5.9 3.9 9.5s-1.3 6.8-3.9 9.5c-2.6-2.7-3.9-5.9-3.9-9.5S9.4 5.2 12 2.5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>
           <span id="idioma-txt">ES</span>
         </button>
@@ -181,7 +224,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
           <button id="l-es" data-l="es">Español</button>
           <button id="l-en" data-l="en">English</button>
         </div>
-        <a class="ig" id="ig" href="https://www.instagram.com/ylaentrada.uy/" target="_blank" rel="noopener">
+        <a class="ig" id="ig" href="https://www.instagram.com/ylaentrada.uy/" target="_blank" rel="noopener" aria-label="Seguinos en Instagram">
           <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>
           <span data-t="seguinos">Seguinos</span>
         </a>
@@ -189,8 +232,8 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
     </header>
     <section class="hero">
       <h1 data-t="titulo">¿A dónde salimos?</h1>
-      <p data-t="bajada">Entradas oficiales para fiestas +12 y +15. Elegí la tuya y te llevamos directo a la ticketera.</p>
-      <div class="filtros" role="group" aria-label="Filtrar por edad" id="filtros">
+      <p data-t="bajada">Entradas oficiales para fiestas +12 y +15. Elegí la tuya y te llevamos directo a la ticketera oficial.</p>
+      <div class="filtros" role="group" aria-label="Filtrar por edad" id="filtros" hidden>
         <button id="f-todas" data-f="todas" aria-pressed="true" data-t="todas">Todas</button>
         <button id="f-12-15" data-f="12-15" aria-pressed="false">+12</button>
         <button id="f-15-17" data-f="15-17" aria-pressed="false">+15</button>
@@ -199,7 +242,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
   </div>
 </div>
 
-<div class="cinta" aria-hidden="true"><div id="cinta"></div></div>
+<div class="cinta" id="cinta-w" aria-hidden="true" hidden><div id="cinta"></div></div>
 
 <main class="wrap" id="fiestas">
   <div class="encabezado">
@@ -210,26 +253,23 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 
 <section class="pasos" id="como-funciona">
   <div class="wrap">
-    <h2 data-t="comoH">Cómo funciona</h2>
-    <div class="puente">
-      <strong data-t="puenteT">Acá no se venden entradas.</strong>
-      <p data-t="puenteP">¿Y la entrada? es un puente: juntamos las fiestas en un solo lugar y te pasamos directo a la ticketera oficial de cada una. La compra, el pago y tu entrada son siempre con la ticketera.</p>
-    </div>
-    <ol>
+    <h2 data-t="puenteT">Acá no se venden entradas.</h2>
+    <p class="puente" data-t="puenteP">¿Y la entrada? es un puente: juntamos las fiestas en un solo lugar y te pasamos directo a la ticketera oficial de cada una. La compra, el pago y tu entrada son siempre con la ticketera.</p>
+    <ol aria-label="Cómo funciona" id="pasos-lista">
       <li>
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="8" y="4" width="28" height="36" rx="5" fill="#2457ff"/><rect x="12" y="9" width="20" height="18" rx="2" fill="#dfe3ea"/><rect x="12" y="31" width="13" height="3" rx="1.5" fill="#fff"/></svg>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect class="i-a" x="8" y="4" width="28" height="36" rx="5"/><rect class="i-b" x="12" y="9" width="20" height="18" rx="2"/><rect class="i-c" x="12" y="31" width="13" height="3" rx="1.5"/></svg>
         <b data-t="p1t">Elegí la fiesta</b>
         <p data-t="p1">Filtrá por tu edad y tocá el flyer para ver fecha, horario y lugar.</p>
       </li>
       <li>
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="3" y="12" width="38" height="20" rx="10" fill="#2457ff"/><path d="M15 22h14m-5-5 5 5-5 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect class="i-a" x="3" y="12" width="38" height="20" rx="10"/><path class="i-e" d="M15 22h14m-5-5 5 5-5 5" fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>
         <b data-t="p2t">Tocá «¡Quiero la mía!»</b>
         <p data-t="p2">Te pasamos a la ticketera oficial de esa fiesta.</p>
       </li>
       <li>
-        <svg viewBox="0 0 44 44" aria-hidden="true"><rect x="6" y="6" width="32" height="32" rx="6" fill="#dfe3ea"/><rect x="11" y="11" width="8" height="8" fill="#111318"/><rect x="25" y="11" width="8" height="8" fill="#111318"/><rect x="11" y="25" width="8" height="8" fill="#111318"/><rect x="25" y="25" width="4" height="4" fill="#111318"/><rect x="29" y="29" width="4" height="4" fill="#111318"/></svg>
+        <svg viewBox="0 0 44 44" aria-hidden="true"><rect class="i-b" x="6" y="6" width="32" height="32" rx="6"/><g class="i-d"><rect x="11" y="11" width="8" height="8"/><rect x="25" y="11" width="8" height="8"/><rect x="11" y="25" width="8" height="8"/><rect x="25" y="25" width="4" height="4"/><rect x="29" y="29" width="4" height="4"/></g></svg>
         <b data-t="p3t">Comprá en la ticketera</b>
-        <p data-t="p3">Pagás ahí y la ticketera te manda tu entrada. En la puerta mostrás el QR y tu DNI.</p>
+        <p data-t="p3">Pagás ahí y la ticketera te manda tu entrada. En la puerta mostrás el QR y tu cédula.</p>
       </li>
     </ol>
   </div>
@@ -238,7 +278,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 <footer>
   <div class="wrap">
     <span data-t="pie">¿Y la entrada? · entradas oficiales para fiestas +12 y +15</span>
-    <span><span data-t="dudas">Dudas:</span> <a id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a> · <a id="ig2" href="https://www.instagram.com/ylaentrada.uy/" target="_blank" rel="noopener">Instagram</a></span>
+    <span><span data-t="dudas">Dudas:</span> <span id="wa-w" hidden><a id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a> · </span><a id="ig2" href="https://www.instagram.com/ylaentrada.uy/" target="_blank" rel="noopener">Instagram</a></span>
   </div>
 </footer>
 
@@ -256,10 +296,12 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
    tema: los colores que toma toda la página al elegir esa fiesta
      (principal = franja de arriba, boton = botón «¡Quiero la mía!», brillo = detalles,
      fondo = [fondo claro, fondo oscuro]). Si no tiene tema, se usan los colores de siempre.
-   ejemplo:true marca una fiesta de muestra (se muestra aunque su fecha ya haya pasado).
-   Las demás fiestas cuya fecha ya pasó se ocultan solas. */
+   ticketera: el nombre de la ticketera; si queda vacío se saca del link (RedTickets, Tickantel, Entraste, Passline).
+   ejemplo:true agrega la nota «Fiesta de ejemplo».
+   Las fiestas cuya fecha ya pasó se ocultan solas; si no queda ninguna, la página avisa que se vienen.
+   WHATSAPP: el link con el número (ej. 'https://wa.me/59899123456'); vacío = no se muestra. */
 const INSTAGRAM = 'https://www.instagram.com/ylaentrada.uy/';
-const WHATSAPP  = 'https://wa.me/';
+const WHATSAPP  = '';
 const JODAS = [
   {id:'mega-wonder', ejemplo:true, nombre:'Mega Wonder', fecha:'2026-12-11', desde:'20:00', hasta:'02:00', lugar:'Museo Oceanográfico', zona:'Rambla, Montevideo', direccion:'Rambla República de Chile 4215, Montevideo', edad:'15-17', link:'', estado:'', flyer:'Jodas/mEGA WONDER.jpeg', colores:['#5a1a8c','#14061f'], tema:{principal:'#22093b', boton:'#8b35e6', brillo:'#ead9ff', fondo:['#f4eefb','#14061f']}, info:'La Mega Wonder llega a la Rambla, en el Museo Oceanográfico: DJs, show de luces y una noche mega.', info_en:'Mega Wonder comes to the Rambla, at the Oceanographic Museum: DJs, a light show and one mega night.'}
 ];
@@ -269,21 +311,25 @@ const JODAS = [
 const T = {
   es: {
     seguinos:'Seguinos', titulo:'¿A dónde salimos?',
-    bajada:'Entradas oficiales para fiestas +12 y +15. Elegí la tuya y te llevamos directo a la ticketera.',
+    bajada:'Entradas oficiales para fiestas +12 y +15. Elegí la tuya y te llevamos directo a la ticketera oficial.',
     todas:'Todas', filtrar:'Filtrar por edad', proximas:'Próximas fiestas', fiestasDe:e => `Fiestas ${e}`,
-    vacio:'No hay fiestas para esta edad por ahora.<br>Seguinos en Instagram para enterarte primero.',
+    vacioT:'Todavía no hay fiestas a la venta', vacioEdadT:e => `Todavía no hay fiestas ${e}`,
+    vacioP:'Muy pronto vas a encontrar acá las próximas fiestas +12 y +15. Seguinos en Instagram y enterate primero.',
+    verTodas:'Ver todas', igLabel:'Seguinos en Instagram',
     comoH:'Cómo funciona', puenteT:'Acá no se venden entradas.',
     puenteP:'¿Y la entrada? es un puente: juntamos las fiestas en un solo lugar y te pasamos directo a la ticketera oficial de cada una. La compra, el pago y tu entrada son siempre con la ticketera.',
     p1t:'Elegí la fiesta', p1:'Filtrá por tu edad y tocá el flyer para ver fecha, horario y lugar.',
     p2t:'Tocá «¡Quiero la mía!»', p2:'Te pasamos a la ticketera oficial de esa fiesta.',
-    p3t:'Comprá en la ticketera', p3:'Pagás ahí y la ticketera te manda tu entrada. En la puerta mostrás el QR y tu DNI.',
+    p3t:'Comprá en la ticketera', p3:'Pagás ahí y la ticketera te manda tu entrada. En la puerta mostrás el QR y tu cédula.',
     pie:'¿Y la entrada? · entradas oficiales para fiestas +12 y +15', dudas:'Dudas:',
-    quiero:'¡Quiero la mía!', pronto:'Muy pronto', agotado:'Agotado', ultimas:'Últimas entradas',
+    quiero:'¡Quiero la mía!', pronto:'Enterate cuando salgan', agotado:'Agotado', ultimas:'Últimas entradas',
     info:'Info', ejemplo:'Fiesta de ejemplo', ver:n => `Ver ${n}`, flyerDe:n => `Flyer de ${n}`,
-    fecha:'Fecha', horario:'Horario', lugar:'Lugar', aConfirmar:'Horario a confirmar', ubicacion:'Ubicación', abrirCon:'Abrir con', llegar:'Cómo llegar',
+    fecha:'Fecha', horario:'Horario', lugar:'Lugar', aConfirmar:'Horario a confirmar', ubicacion:'Ubicación', abrirCon:'También en', llegar:'Cómo llegar',
+    edadF:'Edad', edadL:e => e === '12-15' ? 'De 12 a 15 años' : 'De 15 a 17 años', cedula:'Llevá tu cédula: la piden en la puerta.',
     rango:(a,b) => `${a} a ${b} h`, desde:a => `desde las ${a} h`, hora:a => `${a} h`,
-    aviso:'Te llevamos a la ticketera oficial para comprar.',
-    copiar:'Copiar link de esta fiesta', copiado:'¡Link copiado!', cerrar:'Cerrar', idioma:'Idioma',
+    aviso:t => `Te llevamos a ${t || 'la ticketera oficial'}${t ? ', la ticketera oficial' : ''}. La compra se hace ahí.`,
+    avisoPronto:'Las entradas todavía no salieron: avisamos en Instagram apenas estén.',
+    compartir:'Compartir', copiado:'¡Copiado!', copiar:'Copiá el link de esta fiesta', cerrar:'Cerrar', idioma:'Idioma: Español',
     edad:e => e === '12-15' ? '+12' : '+15',
     dias:['dom','lun','mar','mié','jue','vie','sáb'],
     diasL:['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],
@@ -293,21 +339,25 @@ const T = {
   },
   en: {
     seguinos:'Follow us', titulo:'Where are we going out?',
-    bajada:'Official tickets for 12+ and 15+ parties. Pick yours and we’ll take you straight to the ticket site.',
+    bajada:'Official tickets for 12+ and 15+ parties. Pick yours and we’ll take you straight to the official ticket site.',
     todas:'All', filtrar:'Filter by age', proximas:'Upcoming parties', fiestasDe:e => `${e} parties`,
-    vacio:'No parties for this age group yet.<br>Follow us on Instagram to hear first.',
+    vacioT:'No parties on sale yet', vacioEdadT:e => `No ${e} parties yet`,
+    vacioP:'The next 12+ and 15+ parties are coming soon. Follow us on Instagram to hear first.',
+    verTodas:'See all', igLabel:'Follow us on Instagram',
     comoH:'How it works', puenteT:'We don’t sell tickets here.',
     puenteP:'¿Y la entrada? is a bridge: we gather the parties in one place and send you straight to each one’s official ticket site. Buying, paying and your ticket are always handled by the ticket site.',
     p1t:'Pick the party', p1:'Filter by your age and tap the flyer to see date, time and place.',
     p2t:'Tap “I want mine!”', p2:'We send you to that party’s official ticket site.',
     p3t:'Buy on the ticket site', p3:'You pay there and they send you your ticket. Show the QR and your ID at the door.',
     pie:'¿Y la entrada? · official tickets for 12+ and 15+ parties', dudas:'Questions:',
-    quiero:'I want mine!', pronto:'Coming soon', agotado:'Sold out', ultimas:'Last tickets',
+    quiero:'I want mine!', pronto:'Get notified', agotado:'Sold out', ultimas:'Last tickets',
     info:'Info', ejemplo:'Sample party', ver:n => `See ${n}`, flyerDe:n => `${n} flyer`,
-    fecha:'Date', horario:'Time', lugar:'Place', aConfirmar:'Time to be confirmed', ubicacion:'Location', abrirCon:'Open with', llegar:'Get directions',
+    fecha:'Date', horario:'Time', lugar:'Place', aConfirmar:'Time to be confirmed', ubicacion:'Location', abrirCon:'Also in', llegar:'Get directions',
+    edadF:'Age', edadL:e => e === '12-15' ? 'Ages 12 to 15' : 'Ages 15 to 17', cedula:'Bring your ID: they check it at the door.',
     rango:(a,b) => `${a} to ${b}`, desde:a => `from ${a}`, hora:a => a,
-    aviso:'We’ll take you to the official ticket site to buy.',
-    copiar:'Copy link to this party', copiado:'Link copied!', cerrar:'Close', idioma:'Language',
+    aviso:t => `We’ll take you to ${t ? t + ', the official ticket site' : 'the official ticket site'}. You buy there.`,
+    avisoPronto:'Tickets aren’t out yet: we’ll post on Instagram as soon as they are.',
+    compartir:'Share', copiado:'Copied!', copiar:'Copy the link to this party', cerrar:'Close', idioma:'Language: English',
     edad:e => e === '12-15' ? '12+' : '15+',
     dias:['sun','mon','tue','wed','thu','fri','sat'],
     diasL:['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
@@ -346,15 +396,23 @@ const ubicacion = j => { const m = mapas(j); return `<div class="ubic">
   </div>
   <div class="ubic-info">
     <div><b>${esc(j.lugar)}</b><span>${esc(j.direccion || j.zona || '')}</span></div>
-    <a class="ubic-ir" href="https://www.google.com/maps/dir/?api=1&destination=${mapaQ(j)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z" fill="currentColor"/></svg>${L().llegar}</a>
+    <a class="ubic-ir" href="https://www.google.com/maps/dir/?api=1&destination=${mapaQ(j)}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.7 11.3l-9-9a1 1 0 0 0-1.4 0l-9 9a1 1 0 0 0 0 1.4l9 9a1 1 0 0 0 1.4 0l9-9a1 1 0 0 0 0-1.4zM14 14.5V12h-4v3H8v-4a1 1 0 0 1 1-1h5V7.5l3.5 3.5-3.5 3.5z" fill="currentColor"/></svg>${L().llegar}<span class="sr">(Google Maps)</span></a>
   </div>
-  <div class="ubic-apps"><span>${L().abrirCon}</span>${m.map(([u,n]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
+  <div class="ubic-apps"><span>${L().abrirCon}</span>${m.slice(1).map(([u,n]) => `<a href="${u}" target="_blank" rel="noopener">${n}</a>`).join('')}</div>
 </div>`; };
 
-const proximas = JODAS.filter(j => j.ejemplo || fecha(j.fecha) >= hoy);
+/* solo las que no pasaron; las agotadas van al final */
+const proximas = JODAS.filter(j => fecha(j.fecha) >= hoy).sort((a,b) => (a.estado === 'agotado') - (b.estado === 'agotado'));
+
+const TICKETERAS = {redtickets:'RedTickets', tickantel:'Tickantel', entraste:'Entraste', passline:'Passline'};
+const ticketera = j => { if (j.ticketera) return j.ticketera; try { const h = new URL(j.link).hostname; const k = Object.keys(TICKETERAS).find(k => h.includes(k)); return k ? TICKETERAS[k] : ''; } catch { return ''; } };
 
 $('ig').href = $('ig2').href = INSTAGRAM;
-$('wa').href = WHATSAPP;
+if (WHATSAPP) { $('wa').href = WHATSAPP; $('wa-w').hidden = false; }
+
+const ICO_IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>';
+const ICO_COMPARTIR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4.5-7.5L12 3l4.5 4.5M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+const ICO_TICKET = '<svg viewBox="0 0 72 52" aria-hidden="true"><path d="M8 2H48a6 6 0 0 0 12 0H64a6 6 0 0 1 6 6V44a6 6 0 0 1-6 6H60a6 6 0 0 0-12 0H8a6 6 0 0 1-6-6V8a6 6 0 0 1 6-6z" style="fill:var(--sun)"/><path d="M54 11v30" stroke="var(--ink)" stroke-width="1.6" stroke-dasharray="2.5 3" stroke-linecap="round" opacity=".45"/><g style="fill:var(--pink)"><path fill-rule="evenodd" d="M11 11h11v11H11zm3 3v5h5v-5zM28 11h11v11H28zm3 3v5h5v-5zM11 28h11v11H11zm3 3v5h5v-5z"/><rect x="28" y="28" width="4.5" height="4.5" rx="1"/><rect x="34.5" y="34.5" width="4.5" height="4.5" rx="1"/><rect x="28" y="35" width="4" height="4" rx="1"/><rect x="35" y="28" width="4" height="4" rx="1"/></g></svg>';
 
 /* cuadrito de fecha arriba del flyer */
 const dia = j => { const d = fecha(j.fecha); return `<span class="dia" aria-hidden="true"><span>${L().dias[d.getDay()]}</span><b>${d.getDate()}</b><span>${L().meses[d.getMonth()]}</span></span>`; };
@@ -382,14 +440,13 @@ function dibujo(j, k) {
 
 const tag = j => j.estado === 'ultimas' ? `<span class="tag">${L().ultimas}</span>` : j.estado === 'agotado' ? `<span class="tag off">${L().agotado}</span>` : '';
 const boton = j => j.estado === 'agotado' ? `<a class="comprar" aria-disabled="true">${L().agotado}</a>`
-  : !j.link ? `<a class="comprar" aria-disabled="true">${L().pronto}</a>`
+  : !j.link ? `<a class="comprar alt" href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">${ICO_IG}${L().pronto}</a>`
   : `<a class="comprar" href="${esc(j.link)}" target="_blank" rel="noopener">${L().quiero}</a>`;
 
-let elegida = '';
-const tarjeta = j => `<article class="card${j.id === elegida ? ' elegida' : ''}" data-id="${j.id}">
+const tarjeta = j => `<article class="card" data-id="${j.id}">
   <button class="flyer" data-id="${j.id}" aria-label="${esc(L().ver(j.nombre))}">${dibujo(j,'c')}${dia(j)}${tag(j)}</button>
   <div class="info">
-    <div class="fila"><span class="edad e${j.edad}">${edadTxt(j.edad)}</span><span class="dato">${corta(j)}${j.desde ? ' · ' + esc(L().hora(j.desde)) : ''}</span></div>
+    <div class="fila"><span class="edad e${j.edad}">${edadTxt(j.edad)}</span><span class="dato">${esc(horario(j))}</span></div>
     <h3>${esc(j.nombre)}</h3>
     <p class="lugar">${esc(donde(j))}</p>
     ${j.ejemplo ? `<p class="nota">${L().ejemplo}</p>` : ''}
@@ -398,10 +455,18 @@ const tarjeta = j => `<article class="card${j.id === elegida ? ' elegida' : ''}"
 </article>`;
 
 let filtro = 'todas';
+const vacio = () => `<div class="vacio">${ICO_TICKET}
+  <h3>${filtro === 'todas' ? L().vacioT : L().vacioEdadT(edadTxt(filtro))}</h3>
+  <p>${L().vacioP}</p>
+  <div class="acciones"><a class="comprar" href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">${ICO_IG}${L().igLabel}</a>${filtro !== 'todas' ? `<button class="ver" data-f="todas">${L().verTodas}</button>` : ''}</div>
+</div>`;
 function pintar() {
   const lista = proximas.filter(j => filtro === 'todas' || j.edad === filtro);
   $('titulo-lista').textContent = filtro === 'todas' ? L().proximas : L().fiestasDe(edadTxt(filtro));
-  $('grilla').innerHTML = lista.length ? lista.map(tarjeta).join('') : `<p class="vacio">${L().vacio}</p>`;
+  $('grilla').className = 'grilla' + (lista.length === 1 ? ' una' : lista.length === 2 ? ' dos' : '');
+  $('grilla').innerHTML = lista.length ? lista.map(tarjeta).join('') : vacio();
+  $('filtros').hidden = new Set(proximas.map(j => j.edad)).size < 2;
+  $('cinta-w').hidden = proximas.length < 2;
   document.querySelectorAll('.filtros button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filtro));
   const nombres = proximas.map(j => `<span>${esc(j.nombre)} · ${corta(j)}</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0c.5 3 2 4.5 5 5-3 .5-4.5 2-5 5-.5-3-2-4.5-5-5 3-.5 4.5-2 5-5z"/></svg>`).join('');
   $('cinta').innerHTML = nombres + nombres;
@@ -419,7 +484,7 @@ function pasar() {
   slide = (slide + 1) % s.length;
   s[slide].classList.add('on');
 }
-setInterval(pasar, 5000);
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) setInterval(pasar, 5000);
 
 /* idioma */
 const menu = $('menu-idioma'), btnIdioma = $('idioma');
@@ -433,6 +498,8 @@ function idioma(l) {
   $('filtros').setAttribute('aria-label', L().filtrar);
   $('idioma-txt').textContent = l.toUpperCase();
   btnIdioma.setAttribute('aria-label', L().idioma);
+  $('ig').setAttribute('aria-label', L().igLabel);
+  $('pasos-lista').setAttribute('aria-label', L().comoH);
   menu.querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.l === l));
   pintar();
   fondo();
@@ -445,65 +512,80 @@ document.addEventListener('click', e => { if (!menu.hidden && !e.target.closest(
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) { abrirMenu(false); btnIdioma.focus(); } });
 
 /* ambiente: la página toma los colores de la fiesta elegida */
+/* el texto sobre cada color sale blanco o negro según cuál se lea mejor */
+const luz = h => { const c = h.replace('#','').match(/../g).map(x => { const v = parseInt(x,16) / 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126*c[0] + .7152*c[1] + .0722*c[2]; };
+const sobre = h => { const l = luz(h); return 1.05 / (l + .05) >= (l + .05) / (luz('#111318') + .05) ? '#fff' : '#111318'; };
 function ambientar(j) {
   const r = document.documentElement.style, t = j && j.tema;
-  elegida = t ? j.id : '';
   if (t) {
     r.setProperty('--blue', t.principal);
     r.setProperty('--pink', t.boton);
     r.setProperty('--sun', t.brillo);
     r.setProperty('--night', t.fondo[1]);
     r.setProperty('--bg', `light-dark(${t.fondo[0]},${t.fondo[1]})`);
-  } else ['--blue','--pink','--sun','--night','--bg'].forEach(p => r.removeProperty(p));
-  document.querySelectorAll('.card').forEach(c => c.classList.toggle('elegida', c.dataset.id === elegida));
+    r.setProperty('--on-blue', sobre(t.principal));
+    r.setProperty('--on-pink', sobre(t.boton));
+    r.setProperty('--on-sun', sobre(t.brillo));
+    r.setProperty('--acento', sobre(t.boton) === '#fff' ? t.boton : t.principal);
+  } else ['--blue','--pink','--sun','--night','--bg','--on-blue','--on-pink','--on-sun','--acento'].forEach(p => r.removeProperty(p));
 }
-document.querySelector('.logo').addEventListener('click', () => ambientar(null));
 
 /* detalle */
 const dlg = $('detalle');
-let abierta = '';
+let abierta = '', empujado = false;
 function abrir(id) {
   const j = proximas.find(x => x.id === id);
   if (!j) return;
   abierta = id;
   ambientar(j);
+  const aviso = j.estado === 'agotado' ? '' : j.link ? L().aviso(ticketera(j)) : L().avisoPronto;
   $('det-cont').innerHTML = `<div class="det">
+    <div class="det-top"><span class="agarre" aria-hidden="true"></span><button class="cerrar" id="cerrar" aria-label="${L().cerrar}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button></div>
     <div class="flyer">${dibujo(j,'d')}${dia(j)}${tag(j)}</div>
     <div class="det-info">
-      <button class="cerrar" id="cerrar" aria-label="${L().cerrar}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>
       <span class="edad e${j.edad}">${edadTxt(j.edad)}</span>
       <h3 id="det-titulo">${esc(j.nombre)}</h3>
       <dl class="filas">
         <div><dt>${L().fecha}</dt><dd>${larga(j)}</dd></div>
         <div><dt>${L().horario}</dt><dd>${esc(horario(j))}</dd></div>
+        <div class="edad-fila"><dt>${L().edadF}</dt><dd>${L().edadL(j.edad)}<small>${L().cedula}</small></dd></div>
       </dl>
-      ${ubicacion(j)}
       <p style="margin:0">${esc(info(j))}</p>
+      ${ubicacion(j)}
+    </div>
+    <div class="det-cta">
       ${boton(j)}
-      ${j.link && j.estado !== 'agotado' ? `<p class="aviso">${L().aviso}</p>` : ''}
-      <button class="compartir" id="compartir">${L().copiar}</button>
+      <button class="compartir" id="compartir">${ICO_COMPARTIR}<span>${L().compartir}</span></button>
+      ${aviso ? `<p class="aviso">${aviso}</p>` : ''}
     </div>
   </div>`;
   if (!dlg.open) dlg.showModal();
-  if (location.hash.slice(1) !== id) location.hash = id;
+  if (location.hash.slice(1) !== id) { location.hash = id; empujado = true; }
   $('cerrar').addEventListener('click', () => dlg.close());
   $('compartir').addEventListener('click', async e => {
-    const url = location.href.split('#')[0] + '#' + id;
-    try { await navigator.clipboard.writeText(url); e.target.textContent = L().copiado; }
-    catch { e.target.textContent = url; }
+    const url = location.href.split('#')[0] + '#' + id, t = e.currentTarget.querySelector('span');
+    if (navigator.share) { try { await navigator.share({title: `${j.nombre} · ¿Y la entrada?`, text: `${j.nombre} · ${larga(j)}`, url}); } catch {} return; }
+    try { await navigator.clipboard.writeText(url); t.textContent = L().copiado; setTimeout(() => { t.textContent = L().compartir; }, 2200); }
+    catch { prompt(L().copiar, url); }
   });
 }
-dlg.addEventListener('close', () => { abierta = ''; if (location.hash) history.replaceState(null, '', location.href.split('#')[0]); });
+/* al cerrar: vuelven los colores de siempre y «atrás» no queda muerto */
+dlg.addEventListener('close', () => {
+  const id = abierta; abierta = '';
+  ambientar(null);
+  if (id && location.hash.slice(1) === id) { if (empujado) history.back(); else history.replaceState(null, '', location.href.split('#')[0]); }
+  empujado = false;
+});
 dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 
 document.addEventListener('click', e => {
-  const f = e.target.closest('.filtros button');
+  const f = e.target.closest('.filtros button, .vacio [data-f]');
   if (f) { filtro = f.dataset.f; pintar(); return; }
   const v = e.target.closest('#grilla button[data-id]');
   if (v) abrir(v.dataset.id);
 });
 
-const ruta = () => { const h = location.hash.slice(1); if (h && proximas.some(j => j.id === h)) abrir(h); else if (dlg.open) dlg.close(); };
+const ruta = () => { const h = location.hash.slice(1); if (h && proximas.some(j => j.id === h)) { if (!(dlg.open && abierta === h)) abrir(h); } else if (dlg.open) dlg.close(); };
 addEventListener('hashchange', ruta);
 
 addEventListener('claude:export', e => e.detail.setRows('#grilla', proximas.map(j => ({

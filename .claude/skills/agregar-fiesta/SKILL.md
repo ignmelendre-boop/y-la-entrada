@@ -35,13 +35,14 @@ Datos sueltos (nombre, fecha, lugar, edad, link) y/o el nombre del flyer que sub
    - **Si el usuario y el flyer no coinciden** (ej. otro lugar), avisale la diferencia en la respuesta. Ya pasó que el lugar correcto era el del flyer.
    - **Edad**: se muestra como +12 o +15. `edad:'12-15'` = +12, `edad:'15-17'` = +15 ("plus 15" → `15-17`).
 3. **Datos que falten**: el usuario pidió que se inventen horario, edad y descripción; decile cuáles inventaste. **Nunca inventes** el link ni una dirección que no conozcas con seguridad.
-   - Sin link: `link:''` (el botón dice "Muy pronto") y pedíselo.
+   - Sin link: `link:''` (el botón dice «Enterate cuando salgan» y lleva al Instagram) y pedíselo.
    - Sin dirección segura: dejá `direccion` afuera (el mapa busca "lugar, zona") y pedísela.
-4. **Fecha**: formato `AAAA-MM-DD`. Si el flyer trae solo día y mes, usá la próxima vez que caiga desde hoy. Las fiestas reales cuya fecha ya pasó se ocultan solas; para mostrar una pasada como muestra, `ejemplo:true` (aparece con la nota "Fiesta de ejemplo").
+4. **Fecha**: formato `AAAA-MM-DD`. Si el flyer trae solo día y mes, usá la próxima vez que caiga desde hoy. Toda fiesta cuya fecha ya pasó se oculta sola (también las de ejemplo); si no queda ninguna, la página muestra el aviso «Todavía no hay fiestas a la venta» con botón a Instagram. `ejemplo:true` solo agrega la nota "Fiesta de ejemplo".
 5. **Link**: si viene de Instagram u otra red, sacale `fbclid=...`, `cnvx=...`, `fqnt=...` y similares (y el `?`/`&` que quede colgando). Dejá los `utm_*` si los hay.
-6. **Colores** sacados del flyer, oscuros y sobrios, con texto blanco legible:
+   - **Ticketera**: la página la saca sola del link (RedTickets, Tickantel, Entraste, Passline) y la nombra abajo del botón. Si es otra, agregá `ticketera:'Nombre'`.
+6. **Colores** sacados del flyer, oscuros y sobrios. El texto sobre cada color (blanco o negro) y el color del número de la fecha se calculan solos para que se lean:
    - `tema.principal`: el tono más oscuro del flyer (franja de arriba).
-   - `tema.boton`: un tono medio y saturado (botón «¡Quiero la mía!» con texto blanco: que contraste).
+   - `tema.boton`: un tono medio y saturado del flyer (botón «¡Quiero la mía!»). Puede ser claro (ej. amarillo): el texto sale oscuro solo.
    - `tema.brillo`: el mismo tono, muy claro.
    - `tema.fondo`: `[casi blanco con ese tono, casi negro con ese tono]`.
    - `colores`: dos colores del flyer (solo se usan si no hay foto).
