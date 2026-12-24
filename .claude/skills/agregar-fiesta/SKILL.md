@@ -47,7 +47,7 @@ Datos sueltos (nombre, fecha, lugar, edad, link) y/o el nombre del flyer que sub
    - `tema.fondo`: `[casi blanco con ese tono, casi negro con ese tono]`.
    - `colores`: dos colores del flyer (solo se usan si no hay foto).
 7. **Descripción** corta y con onda: `info` en español rioplatense y `info_en` en inglés. Usá "fiesta", no "joda".
-8. **Insertá el bloque** en `JODAS`, en el orden en que tiene que aparecer (si no dice, después de las reales que ya hay y antes de las de ejemplo). `id` en minúsculas con guiones, sin acentos. `estado`: `''`, `'ultimas'` (últimas entradas) o `'agotado'`.
+8. **Insertá el bloque** en `JODAS` (la página las separa sola en los grupos +12 y +15 según `edad`), en el orden en que tiene que aparecer (si no dice, después de las reales que ya hay y antes de las de ejemplo). `id` en minúsculas con guiones, sin acentos. `estado`: `''`, `'ultimas'` (últimas entradas) o `'agotado'`.
 9. **Revisá el script**: extraé el `<script>` de `index.html` y corré `node --check` sobre él.
 10. **Subí a GitHub** (así Vercel actualiza la web sola): `git add -A`, commit en español con el nombre de la fiesta, `git push`. El remoto `origin` ya está configurado (repo `ignmelendre-boop/y-la-entrada`).
 11. **Vista previa en claude.ai**: artifact slug `a2deebdb-25e5-4e75-abe4-5e9b5593a4a4`. Leé la versión actual (get_artifact) y publicá con `publish_files`: `index.html` y el flyer nuevo con su misma ruta (`as: "Jodas/<archivo>"`).
