@@ -181,6 +181,8 @@ main{padding-block:clamp(28px,4vw,56px)}
 footer{background:var(--bg);color:#aab1bd;border-top:1px solid var(--line);padding-block:28px max(28px,env(safe-area-inset-bottom));font-size:15px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 footer a{color:#fff;font-weight:700;text-underline-offset:3px}
+footer .arroba{display:inline-flex;align-items:center;gap:6px;vertical-align:middle;min-height:44px}
+footer .arroba svg{width:18px;height:18px;flex:none}
 ::selection{background:var(--pink);color:var(--on-pink)}
 
 /* detalle */
@@ -307,7 +309,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 <footer>
   <div class="wrap">
     <span data-t="pie">¿Y la entrada? · entradas oficiales para fiestas +12 y +15</span>
-    <span><span data-t="dudas">Dudas:</span> <span id="wa-w" hidden><a id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a> · </span><a id="ig2" href="https://www.instagram.com/ylaentrada.uy/" target="_blank" rel="noopener">Instagram</a></span>
+    <span><span data-t="dudas">Dudas:</span> <span id="wa-w" hidden><a id="wa" href="https://wa.me/" target="_blank" rel="noopener">WhatsApp</a> · </span><a id="ig2" href="https://www.instagram.com/ylaentrada.uy/" target="_blank" rel="noopener" class="arroba"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span id="ig2-txt">@ylaentrada.uy</span></a></span>
   </div>
 </footer>
 
@@ -441,6 +443,7 @@ const TICKETERAS = {redtickets:'RedTickets', tickantel:'Tickantel', entraste:'En
 const ticketera = j => { if (j.ticketera) return j.ticketera; try { const h = new URL(j.link).hostname; const k = Object.keys(TICKETERAS).find(k => h.includes(k)); return k ? TICKETERAS[k] : ''; } catch { return ''; } };
 
 $('ig').href = $('ig2').href = INSTAGRAM;
+$('ig2-txt').textContent = '@' + new URL(INSTAGRAM).pathname.replace(/\//g, '');
 if (WHATSAPP) { $('wa').href = WHATSAPP; $('wa-w').hidden = false; }
 
 const ICO_IG = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>';
