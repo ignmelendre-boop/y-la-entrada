@@ -35,7 +35,7 @@ Datos sueltos (nombre, fecha, lugar, edad, link) y/o el nombre del flyer que sub
    - **Si el usuario y el flyer no coinciden** (ej. otro lugar), avisale la diferencia en la respuesta. Ya pasó que el lugar correcto era el del flyer.
    - **Edad**: se muestra como +12 o +15. `edad:'12-15'` = +12, `edad:'15-17'` = +15 ("plus 15" → `15-17`).
 3. **Datos que falten**: el usuario pidió que se inventen horario, edad y descripción; decile cuáles inventaste. **Nunca inventes** el link ni una dirección que no conozcas con seguridad.
-   - Sin link: `link:''` (el botón dice «Enterate cuando salgan» y lleva al Instagram) y pedíselo.
+   - Sin link: `link:''`. El botón «¡Quiero la mía!» se ve igual y, al tocarlo, avisa que el link sale muy pronto. Si ya se sabe la ticketera, poné `ticketera:'RedTickets'`. Pedile el link.
    - Sin dirección segura: dejá `direccion` afuera (el mapa busca "lugar, zona") y pedísela.
 4. **Fecha**: formato `AAAA-MM-DD`. Si el flyer trae solo día y mes, usá la próxima vez que caiga desde hoy. Toda fiesta cuya fecha ya pasó se oculta sola (también las de ejemplo); si no queda ninguna, la página muestra el aviso «Todavía no hay fiestas a la venta» con botón a Instagram. `ejemplo:true` solo agrega la nota "Fiesta de ejemplo".
 5. **Link**: si viene de Instagram u otra red, sacale `fbclid=...`, `cnvx=...`, `fqnt=...` y similares (y el `?`/`&` que quede colgando). Dejá los `utm_*` si los hay.
