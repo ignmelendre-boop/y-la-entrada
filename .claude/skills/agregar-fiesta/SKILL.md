@@ -21,7 +21,7 @@ Con eso la página arma sola, sin tocar nada más:
 - **Tarjeta**: flyer horizontal, cuadrito de fecha (día / número / mes), etiqueta +12 o +15, nombre, lugar y botones «¡Quiero la mía!» + Info.
 - **Ficha** (al tocar el flyer): fecha larga, horario, **recuadro de ubicación estilo Google Maps** (mapa real, nombre, dirección, botón azul «Cómo llegar», y «Abrir con» Google Maps / Apple Maps / Waze), descripción, botón de compra y «Copiar link de esta fiesta».
 - **Ambiente**: al elegirla, toda la página toma los colores de `tema`.
-- **Cabecera y cinta**: su flyer se suma al pase de fondo y su nombre a la cinta.
+- **Cinta**: su nombre se suma a la cinta (con 2 fiestas o más). La cabecera NO usa flyers: pasa las fotos de `PORTADA` (carpeta `Portada/`), que elige el usuario.
 - **Inglés**: todo se traduce solo; solo hay que escribir `info_en`.
 
 ## Qué te pasa el usuario
