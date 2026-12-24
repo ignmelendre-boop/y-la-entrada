@@ -48,7 +48,7 @@ body,.top,.cinta,.pasos,.pasos li,footer,.card,.comprar,.edad,.filtros button,.d
 .fondo{position:absolute;inset:0;overflow:hidden;z-index:0}
 .fondo .slide{position:absolute;inset:0;opacity:0;transition:opacity 1.6s ease}
 .fondo .slide.on{opacity:1}
-.fondo img,.fondo svg{display:block;width:100%;height:100%;object-fit:cover}
+.fondo img,.fondo svg{display:block;width:100%;height:100%;object-fit:cover;object-position:center 45%}
 .fondo .slide.on>*{animation:zoom 10s ease-out both}
 @keyframes zoom{from{transform:scale(1.08)}to{transform:scale(1)}}
 .fondo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg),transparent 45%),linear-gradient(90deg,var(--bg) 0%,color-mix(in srgb,var(--bg) 72%,transparent) 38%,color-mix(in srgb,var(--bg) 8%,transparent) 100%)}
@@ -336,7 +336,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
 const INSTAGRAM = 'https://www.instagram.com/ylaentrada.uy/';
 const WHATSAPP  = '';
 /* PORTADA: las fotos que pasan de fondo en la cabecera (carpeta Portada). Ej: ['Portada/foto1.jpg','Portada/foto2.jpg'] */
-const PORTADA = [];
+const PORTADA = ['Portada/portada-1.jpg','Portada/portada-2.jpg','Portada/portada-3.jpg','Portada/portada-4.jpg','Portada/portada-5.jpg','Portada/portada-6.jpg','Portada/portada-7.jpg'];
 const JODAS = [
   {id:'mega-wonder', ejemplo:true, nombre:'Mega Wonder', fecha:'2027-01-15', desde:'20:00', hasta:'02:00', lugar:'Museo Oceanográfico', zona:'Rambla, Montevideo', direccion:'Rambla República de Chile 4215, Montevideo', edad:'15-17', link:'', ticketera:'RedTickets', estado:'', flyer:'Jodas/mEGA WONDER.jpeg', colores:['#5a1a8c','#14061f'], tema:{principal:'#22093b', boton:'#8b35e6', brillo:'#ead9ff', fondo:['#f4eefb','#14061f']}, info:'La Mega Wonder llega a la Rambla, en el Museo Oceanográfico: DJs, show de luces y una noche mega.', info_en:'Mega Wonder comes to the Rambla, at the Oceanographic Museum: DJs, a light show and one mega night.'}
 ];
