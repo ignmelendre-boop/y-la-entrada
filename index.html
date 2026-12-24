@@ -92,15 +92,38 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 main{padding-block:clamp(28px,4vw,56px)}
 .encabezado{margin-bottom:20px}
 .encabezado h2{font-size:clamp(26px,4vw,38px)}
+.encabezado h2::after{content:"";display:block;width:44px;height:4px;margin-top:12px;border-radius:99px;background:var(--pink)}
 .nota{margin:0;font-size:13px;color:var(--muted)}
 .grilla{display:grid;gap:18px;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr))}
-.card{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;box-shadow:0 1px 0 var(--line),0 12px 30px -18px rgba(17,19,24,.35)}
+.card{background:var(--card);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;position:relative;box-shadow:0 0 0 1px var(--line),0 12px 30px -18px rgba(17,19,24,.35);transition:translate .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s,background-color .6s}
+.card .flyer img,.card .flyer svg{transition:scale .6s cubic-bezier(.2,.8,.2,1)}
+.card .flyer::after{content:"";position:absolute;inset:auto 0 0;height:38%;background:linear-gradient(0deg,rgba(0,0,0,.55),transparent);pointer-events:none}
+.card h3{transition:color .25s}
+.comprar .flecha{transition:translate .3s cubic-bezier(.2,.8,.2,1)}
+@media(hover:hover){
+  .card:hover{translate:0 -4px;box-shadow:0 0 0 2px var(--pink),0 22px 40px -18px rgba(17,19,24,.5)}
+  .card:hover .flyer img,.card:hover .flyer svg{scale:1.05}
+  .card:hover h3{color:var(--acento)}
+  .card:hover .comprar .flecha,.comprar:hover .flecha{translate:3px 0}
+  .ver:hover,.compartir:hover{border-color:var(--pink)}
+  .filtros button:not([aria-pressed=true]):hover{background:rgba(255,255,255,.12);border-color:#fff}
+  .idioma:hover{border-color:#fff;background:rgba(255,255,255,.1)}
+  .ig:hover{background:var(--sun)}
+}
+.card:focus-within{box-shadow:0 0 0 2px var(--pink),0 12px 30px -18px rgba(17,19,24,.35)}
+.pie{position:relative;isolation:isolate;display:flex;flex-direction:column;flex:1}
+.reflejo{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.reflejo img,.reflejo i{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:bottom;transform:scaleY(-1);filter:blur(22px) saturate(1.4);scale:1.3}
+.reflejo i{display:block}
+.reflejo::after{content:"";position:absolute;inset:0;background:color-mix(in srgb,var(--card) 84%,transparent)}
+.aparece{opacity:0;translate:0 24px}
+.aparece.visto{opacity:1;translate:0 0;transition:opacity .6s cubic-bezier(.2,.8,.2,1),translate .6s cubic-bezier(.2,.8,.2,1),box-shadow .35s}
 .flyer{display:block;width:100%;aspect-ratio:1200/628;padding:0;border:0;background:#0b0d12;position:relative}
 .flyer svg,.flyer img{display:block;width:100%;height:100%;object-fit:cover}
-.dia{position:absolute;top:12px;left:12px;width:60px;padding:7px 0 8px;border-radius:var(--r-s);background:#fff;color:#111318;display:grid;justify-items:center;line-height:1;box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
+.dia{position:absolute;top:12px;left:12px;z-index:1;width:60px;padding:7px 0 8px;border-radius:var(--r-s);background:rgba(11,13,18,.58);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:#fff;display:grid;justify-items:center;line-height:1;box-shadow:0 0 0 1px rgba(255,255,255,.14),0 6px 16px -6px rgba(0,0,0,.45)}
 .dia span{font-size:13px;font-weight:800;text-transform:uppercase}
-.dia b{font:800 26px/1.05 Unbounded,system-ui,sans-serif;color:var(--acento);margin-block:2px}
-.tag{position:absolute;top:12px;right:12px;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;background:var(--pink);color:var(--on-pink);box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
+.dia b{font:800 26px/1.05 Unbounded,system-ui,sans-serif;color:#fff;margin-block:2px}
+.tag{position:absolute;top:12px;right:12px;z-index:1;display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:999px;font-weight:800;font-size:13px;background:var(--pink);color:var(--on-pink);box-shadow:0 6px 16px -6px rgba(0,0,0,.45)}
 .tag.off{background:var(--blue);color:var(--on-blue)}
 .info{padding:12px 16px;display:grid;gap:4px;flex:1}
 .fila{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
@@ -126,8 +149,9 @@ main{padding-block:clamp(28px,4vw,56px)}
 .vacio .comprar{flex:none}
 @media(min-width:900px){
   .grilla.una{grid-template-columns:minmax(0,1fr)}
-  .grilla.una .card{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);grid-template-rows:1fr auto}
-  .grilla.una .flyer{grid-row:1/3;height:100%}
+  .grilla.una .card{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr)}
+  .grilla.una .flyer{height:100%}
+  .grilla.una .pie{justify-content:center}
   .grilla.una .info{padding:28px 28px 12px;align-content:center;gap:8px}
   .grilla.una .info h3{font-size:clamp(26px,2.6vw,36px)}
   .grilla.una .acciones{padding:0 28px 28px}
@@ -202,7 +226,7 @@ dialog::backdrop{background:color-mix(in srgb,var(--night) 75%,transparent)}
   dialog{width:100%;max-width:100%;margin:auto 0 0;border-radius:var(--r) var(--r) 0 0;max-height:94%}
   .agarre{display:block;position:absolute;top:8px;left:50%;translate:-50% 0;width:44px;height:5px;border-radius:99px;background:rgba(255,255,255,.85);box-shadow:0 1px 6px rgba(0,0,0,.5)}
 }
-@media(prefers-reduced-motion:reduce){.cinta div{animation:none;padding-left:16px}.fondo .slide{transition:none}.fondo .slide.on>*{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){.aparece{opacity:1;translate:none}.card:hover{translate:none}.card:hover .flyer img,.card:hover .flyer svg{scale:1}.cinta div{animation:none;padding-left:16px}.fondo .slide{transition:none}.fondo .slide.on>*{animation:none}html{scroll-behavior:auto}*{transition:none!important}}
 </style>
 </head>
 <body>
@@ -441,10 +465,13 @@ function dibujo(j, k) {
 const tag = j => j.estado === 'ultimas' ? `<span class="tag">${L().ultimas}</span>` : j.estado === 'agotado' ? `<span class="tag off">${L().agotado}</span>` : '';
 const boton = j => j.estado === 'agotado' ? `<a class="comprar" aria-disabled="true">${L().agotado}</a>`
   : !j.link ? `<a class="comprar alt" href="${esc(INSTAGRAM)}" target="_blank" rel="noopener">${ICO_IG}${L().pronto}</a>`
-  : `<a class="comprar" href="${esc(j.link)}" target="_blank" rel="noopener">${L().quiero}</a>`;
+  : `<a class="comprar" href="${esc(j.link)}" target="_blank" rel="noopener">${L().quiero}<svg class="flecha" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-5-5 5 5-5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></a>`;
 
-const tarjeta = j => `<article class="card" data-id="${j.id}">
+/* reflejo desenfocado del flyer debajo de la info */
+const reflejo = j => `<div class="reflejo" aria-hidden="true">${j.flyer ? `<img src="${esc(j.flyer)}" alt="" loading="lazy">` : `<i style="background:linear-gradient(0deg,${j.colores[0]},${j.colores[1]})"></i>`}</div>`;
+const tarjeta = j => `<article class="card aparece" data-id="${j.id}">
   <button class="flyer" data-id="${j.id}" aria-label="${esc(L().ver(j.nombre))}">${dibujo(j,'c')}${dia(j)}${tag(j)}</button>
+  <div class="pie">${reflejo(j)}
   <div class="info">
     <div class="fila"><span class="edad e${j.edad}">${edadTxt(j.edad)}</span><span class="dato">${esc(horario(j))}</span></div>
     <h3>${esc(j.nombre)}</h3>
@@ -452,9 +479,12 @@ const tarjeta = j => `<article class="card" data-id="${j.id}">
     ${j.ejemplo ? `<p class="nota">${L().ejemplo}</p>` : ''}
   </div>
   <div class="acciones">${boton(j)}<button class="ver" data-id="${j.id}">${L().info}</button></div>
+  </div>
 </article>`;
 
 let filtro = 'todas';
+/* las tarjetas entran subiendo apenas se ven (una sola vez) */
+const ver = 'IntersectionObserver' in window ? new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visto'); ver.unobserve(e.target); setTimeout(() => { e.target.style.transitionDelay = ''; }, 900); } }), {rootMargin:'0px 0px -8% 0px'}) : {observe: c => c.classList.add('visto'), unobserve(){}};
 const vacio = () => `<div class="vacio">${ICO_TICKET}
   <h3>${filtro === 'todas' ? L().vacioT : L().vacioEdadT(edadTxt(filtro))}</h3>
   <p>${L().vacioP}</p>
@@ -467,6 +497,7 @@ function pintar() {
   $('grilla').innerHTML = lista.length ? lista.map(tarjeta).join('') : vacio();
   $('filtros').hidden = new Set(proximas.map(j => j.edad)).size < 2;
   $('cinta-w').hidden = proximas.length < 2;
+  document.querySelectorAll('#grilla .aparece').forEach((c, i) => { c.style.transitionDelay = `${Math.min(i, 5) * 70}ms`; ver.observe(c); });
   document.querySelectorAll('.filtros button').forEach(b => b.setAttribute('aria-pressed', b.dataset.f === filtro));
   const nombres = proximas.map(j => `<span>${esc(j.nombre)} · ${corta(j)}</span><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M5 0c.5 3 2 4.5 5 5-3 .5-4.5 2-5 5-.5-3-2-4.5-5-5 3-.5 4.5-2 5-5z"/></svg>`).join('');
   $('cinta').innerHTML = nombres + nombres;
